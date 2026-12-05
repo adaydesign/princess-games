@@ -1,0 +1,2196 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ร้านไอศกรีมและขนมหวานเจ้าหญิง 2D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sky: #fff0f6;
+      --bg-cream: #fff9ec;
+      --surface: #ffffff;
+      --surface-soft: #fff5fa;
+      --border: #f5c2dc;
+      --border-strong: #eb9ec7;
+      --ink: #47253b;
+      --muted: #875c78;
+      --brand: #e64980;
+      --brand-dark: #c2255c;
+      --brand-ink: #ffffff;
+      --purple: #845ef7;
+      --purple-dark: #5f3dc4;
+      --gold: #fab005;
+      --gold-bg: #fff3bf;
+      --gold-ink: #7c4d00;
+      --mint: #20c997;
+      --mint-dark: #0ca678;
+      --coral: #ff6b6b;
+      --coral-dark: #e03131;
+      --easy-bg: #d3f9d8;
+      --easy-ink: #1b6e2c;
+      --med-bg: #fff3bf;
+      --med-ink: #8a5600;
+      --hard-bg: #ffe3e3;
+      --hard-ink: #a61e1e;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 8px 24px rgba(135, 45, 95, 0.10);
+      --shadow-btn: 0 5px 0 rgba(0, 0, 0, 0.14);
+      --font-display: 'Mali', 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: radial-gradient(circle at top, #ffe6f2 0%, #fff8eb 65%, #fce8f4 100%);
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Awning Header */
+    .shop-header {
+      background: var(--surface);
+      border: 3px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .awning-stripes {
+      height: 18px;
+      background: repeating-linear-gradient(
+        90deg,
+        #ff85b3 0px,
+        #ff85b3 28px,
+        #ffffff 28px,
+        #ffffff 56px
+      );
+      border-bottom: 3px solid #f3a6c8;
+    }
+
+    .header-bar {
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .shop-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shop-logo {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+    }
+
+    .shop-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 700;
+      color: var(--brand-dark);
+      line-height: 1.2;
+    }
+
+    .shop-subtitle {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Coin Display */
+    .coin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-bg);
+      border: 3px solid var(--gold);
+      border-radius: 999px;
+      padding: 6px 16px 6px 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--gold-ink);
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .coin-badge.pop {
+      transform: scale(1.14);
+    }
+
+    .coin-delta {
+      position: absolute;
+      top: -22px;
+      right: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+      animation: floatDelta 1.1s ease-out forwards;
+      z-index: 10;
+    }
+
+    .coin-delta.gain {
+      background: #d3f9d8;
+      color: #1b6e2c;
+      border: 2px solid #51cf66;
+    }
+
+    .coin-delta.loss {
+      background: #ffe3e3;
+      color: #c92a2a;
+      border: 2px solid #ff6b6b;
+    }
+
+    @keyframes floatDelta {
+      0% { opacity: 1; transform: translateY(8px) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-22px) scale(1.05); }
+    }
+
+    /* Mode Switcher */
+    .mode-switch {
+      display: inline-flex;
+      background: #f8e8f2;
+      border: 2px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--ink);
+    }
+
+    .mode-btn.active-normal {
+      background: var(--mint);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(12, 166, 120, 0.35);
+    }
+
+    .mode-btn.active-challenge {
+      background: var(--purple);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(132, 94, 247, 0.4);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-display);
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .btn:focus-visible,
+    .mode-btn:focus-visible,
+    .ing-card:focus-visible,
+    .slot-item:focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 2px;
+    }
+
+    .btn-book {
+      background: linear-gradient(180deg, #ff922b 0%, #f76707 100%);
+      color: #ffffff;
+      padding: 9px 16px;
+      font-size: 15px;
+      box-shadow: 0 4px 0 #c94800;
+    }
+
+    .btn-home {
+      text-decoration: none;
+      background: #faf5ff;
+      border: 2px solid var(--border-strong);
+      color: var(--purple);
+      padding: 8px 14px;
+      font-size: 14px;
+      box-shadow: 0 3px 0 #e9d8fd;
+    }
+
+    .btn-home:focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 2px;
+    }
+
+    .btn-icon {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      color: var(--ink);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      padding: 0;
+      font-size: 18px;
+    }
+
+    /* Main Game Grid */
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 900px) {
+      .game-grid {
+        grid-template-columns: 1.02fr 1.18fr;
+      }
+    }
+
+    /* Left Stage: 2D Princess Shop Window */
+    .stage-card {
+      background: linear-gradient(180deg, #dff4ff 0%, #fce6f4 64%, #f7d6e6 64%, #fff2f8 100%);
+      border: 3px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      min-height: 450px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Challenge Timer Bar */
+    .timer-wrap {
+      padding: 12px 16px 0;
+      z-index: 4;
+    }
+
+    .timer-wrap[hidden] {
+      display: none;
+    }
+
+    .timer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--purple-dark);
+      margin-bottom: 4px;
+    }
+
+    .timer-track {
+      height: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid var(--purple);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #20c997, #fab005);
+      border-radius: 999px;
+      transition: width 0.2s linear, background 0.3s ease;
+    }
+
+    .timer-fill.urgent {
+      background: linear-gradient(90deg, #ff6b6b, #e03131);
+    }
+
+    /* Castle & Clouds Background SVG */
+    .stage-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Order Speech Bubble */
+    .order-area {
+      position: relative;
+      z-index: 3;
+      padding: 14px 16px 0;
+    }
+
+    .speech-bubble {
+      background: #ffffff;
+      border: 3px solid var(--brand);
+      border-radius: 22px;
+      padding: 12px 14px;
+      box-shadow: 0 6px 18px rgba(194, 37, 92, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 52%;
+      transform: translateX(-50%);
+      border-width: 14px 12px 0;
+      border-style: solid;
+      border-color: var(--brand) transparent transparent;
+    }
+
+    .speech-bubble.happy {
+      border-color: var(--mint-dark);
+      background: #f2fff9;
+      transform: scale(1.03);
+    }
+
+    .speech-bubble.happy::after {
+      border-color: var(--mint-dark) transparent transparent;
+    }
+
+    .speech-bubble.upset {
+      border-color: var(--coral-dark);
+      background: #fff5f5;
+      animation: shake 0.42s ease;
+    }
+
+    .speech-bubble.upset::after {
+      border-color: var(--coral-dark) transparent transparent;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .order-dish-preview {
+      width: 84px;
+      height: 84px;
+      background: var(--bg-cream);
+      border: 2px dashed var(--border-strong);
+      border-radius: 18px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .order-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .order-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tag-icecream {
+      background: #e7f5ff;
+      color: #1864ab;
+    }
+
+    .tag-dessert {
+      background: #fff0f6;
+      color: #a61e4d;
+    }
+
+    .tag-easy { background: var(--easy-bg); color: var(--easy-ink); }
+    .tag-medium { background: var(--med-bg); color: var(--med-ink); }
+    .tag-hard { background: var(--hard-bg); color: var(--hard-ink); }
+
+    .order-menu-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(17px, 2.2vw, 21px);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .order-subtext {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-pill {
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      border: 1.5px solid var(--gold);
+      font-weight: 700;
+      padding: 1px 9px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .speak-btn {
+      background: #f3f0ff;
+      border: 2px solid #d0bfff;
+      color: var(--purple-dark);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+
+    .speak-btn:hover {
+      transform: scale(1.08);
+    }
+
+    /* Princess Character Stage */
+    .princess-stage {
+      position: relative;
+      z-index: 2;
+      height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 50px;
+    }
+
+    .princess-actor {
+      width: 175px;
+      height: 190px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transform-origin: bottom center;
+    }
+
+    .princess-actor.enter {
+      animation: walkIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .princess-actor.idle {
+      animation: gentleBob 2.4s ease-in-out infinite;
+    }
+
+    .princess-actor.happy {
+      animation: happyJump 0.5s ease-in-out 3;
+    }
+
+    .princess-actor.leave {
+      animation: walkOutRight 0.65s ease-in forwards;
+    }
+
+    .princess-actor.flee {
+      animation: fleeLeft 0.55s ease-in forwards;
+    }
+
+    @keyframes walkIn {
+      0% { transform: translateX(-220px) translateY(0); opacity: 0; }
+      35% { transform: translateX(-110px) translateY(-8px); opacity: 1; }
+      70% { transform: translateX(-35px) translateY(0); }
+      85% { transform: translateX(-10px) translateY(-6px); }
+      100% { transform: translateX(0) translateY(0); opacity: 1; }
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes happyJump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-16px) scale(1.05); }
+    }
+
+    @keyframes walkOutRight {
+      0% { transform: translateX(0); opacity: 1; }
+      100% { transform: translateX(240px); opacity: 0; }
+    }
+
+    @keyframes fleeLeft {
+      0% { transform: translateX(0) rotate(0deg); opacity: 1; }
+      25% { transform: translateX(-25px) rotate(-6deg); }
+      100% { transform: translateX(-260px) rotate(-10deg); opacity: 0; }
+    }
+
+    .princess-nameplate {
+      position: absolute;
+      bottom: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--brand-dark);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      z-index: 4;
+    }
+
+    .counter-ledge {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 48px;
+      background: linear-gradient(180deg, #f783ac 0%, #d6336c 100%);
+      border-top: 4px solid #ffdeeb;
+      z-index: 3;
+    }
+
+    /* Right Kitchen Panel */
+    .kitchen-card {
+      background: var(--surface);
+      border: 3px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tray-section {
+      background: var(--bg-cream);
+      border: 2.5px solid #ffd8a8;
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .btn-clear {
+      background: #fff0f6;
+      border: 2px solid var(--border-strong);
+      color: var(--brand-dark);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .btn-clear:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .slots-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .slot-item {
+      height: 76px;
+      background: #ffffff;
+      border: 2.5px dashed #f3b8d2;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .slot-item.required-slot {
+      border-color: var(--brand);
+      background: #fff9fc;
+    }
+
+    .slot-item.filled {
+      border-style: solid;
+      border-color: var(--mint);
+      background: #f3fffb;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .slot-item.filled:hover {
+      border-color: var(--coral);
+      background: #fff5f5;
+    }
+
+    .slot-remove-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--coral);
+      color: #ffffff;
+      font-size: 12px;
+      line-height: 20px;
+      font-weight: 700;
+    }
+
+    .slot-svg {
+      width: 40px;
+      height: 40px;
+    }
+
+    /* Ingredients Grid */
+    .ingredients-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .ingredients-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .ing-card {
+      background: var(--surface-soft);
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      color: var(--ink);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .ing-card:hover:not(:disabled) {
+      border-color: var(--brand);
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .ing-card:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .ing-card:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .ing-svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .ing-name {
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* Make Action Buttons */
+    .action-bar {
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .single-action-wrap {
+      display: flex;
+    }
+
+    .dual-action-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .single-action-wrap[hidden],
+    .dual-action-wrap[hidden] {
+      display: none;
+    }
+
+    .btn-make-all {
+      width: 100%;
+      padding: 15px 20px;
+      font-size: 20px;
+      background: linear-gradient(180deg, #ff6b9d 0%, #e64980 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 var(--brand-dark);
+    }
+
+    .btn-make-icecream {
+      padding: 14px 12px;
+      font-size: 17px;
+      background: linear-gradient(180deg, #4dabf7 0%, #1c7ed6 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #1864ab;
+    }
+
+    .btn-make-dessert {
+      padding: 14px 12px;
+      font-size: 17px;
+      background: linear-gradient(180deg, #ff85b3 0%, #d6336c 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #a61e4d;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: grayscale(0.2);
+    }
+
+    /* Modal (Recipe Book & Reset Confirm) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 22, 46, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .book-modal {
+      background: #fffaf3;
+      border: 4px solid #f08c00;
+      border-radius: 26px;
+      width: 100%;
+      max-width: 960px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+    }
+
+    .book-header {
+      background: linear-gradient(90deg, #fff3bf 0%, #ffe8cc 100%);
+      border-bottom: 3px solid #ffd8a8;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .book-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(19px, 2.5vw, 24px);
+      color: #9c4200;
+    }
+
+    .book-tabs {
+      padding: 10px 18px;
+      background: #ffffff;
+      border-bottom: 2px solid #f3e4d0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #ffffff;
+    }
+
+    .book-grid {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .recipe-card {
+      background: #ffffff;
+      border: 2.5px solid #f1d4e5;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .recipe-card.locked {
+      background: #fcf7fa;
+      border-style: dashed;
+    }
+
+    .recipe-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .recipe-thumb {
+      width: 64px;
+      height: 64px;
+      background: var(--bg-cream);
+      border-radius: 14px;
+      border: 2px solid #ffe0b2;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .recipe-name {
+      margin: 2px 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .recipe-ings {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #fff9fc;
+      border: 1.5px solid #f8d8ea;
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .recipe-ing-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 8px 3px 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .recipe-ing-pill svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .recipe-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .unlocked-pill {
+      background: var(--easy-bg);
+      color: var(--easy-ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .btn-buy {
+      background: linear-gradient(180deg, #51cf66 0%, #2b8a3e 100%);
+      color: #ffffff;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 #1b5e20;
+    }
+
+    .confirm-box {
+      background: #ffffff;
+      border: 4px solid var(--brand);
+      border-radius: 24px;
+      max-width: 400px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .confirm-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Shop Header -->
+    <header class="shop-header">
+      <div class="awning-stripes"></div>
+      <div class="header-bar">
+        <div class="shop-brand">
+          <svg class="shop-logo" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#fff0f6" stroke="#e64980" stroke-width="3"/>
+            <polygon points="22,34 42,34 32,56" fill="#f08c00" stroke="#9c4200" stroke-width="2"/>
+            <circle cx="25" cy="27" r="9" fill="#ff85b3"/>
+            <circle cx="39" cy="27" r="9" fill="#fff3bf"/>
+            <circle cx="32" cy="19" r="9" fill="#b2f2bb"/>
+            <circle cx="32" cy="10" r="4" fill="#e03131"/>
+          </svg>
+          <div>
+            <h1 class="shop-title">ร้านไอศกรีมเจ้าหญิงดิสนีย์</h1>
+            <p class="shop-subtitle">เลือกส่วนผสมตามสูตรให้ถูกต้องเพื่อเสิร์ฟเจ้าหญิง</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <a class="btn btn-home" href="index.html" aria-label="กลับหน้ารวมเกม">← กลับหน้ารวมเกม</a>
+          <div class="coin-badge" id="coinBadge" aria-live="polite">
+            <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" fill="#ffd43b" stroke="#e67700" stroke-width="2.5"/>
+              <circle cx="16" cy="16" r="10" fill="#fcc419"/>
+              <polygon points="16,8 18.2,13 23.5,13.5 19.5,17 20.8,22.2 16,19.4 11.2,22.2 12.5,17 8.5,13.5 13.8,13" fill="#fff9db"/>
+            </svg>
+            <span id="coinText">30</span>
+          </div>
+
+          <div class="mode-switch" role="group" aria-label="เลือกโหมดการเล่น">
+            <button type="button" class="mode-btn active-normal" id="modeNormalBtn">โหมดปกติ</button>
+            <button type="button" class="mode-btn" id="modeChallengeBtn">Challenge x2.5</button>
+          </div>
+
+          <button type="button" class="btn btn-book" id="openBookBtn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            <span id="bookBtnLabel">หนังสือทำขนม (4/20)</span>
+          </button>
+
+          <button type="button" class="btn btn-icon" id="soundToggleBtn" title="เปิด/ปิดเสียง" aria-label="เปิดหรือปิดเสียง">
+            <span id="soundIcon">🔊</span>
+          </button>
+
+          <button type="button" class="btn btn-icon" id="resetGameBtn" title="เริ่มเล่นใหม่" aria-label="รีเซ็ตเกมใหม่">
+            🔄
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2D Game Area -->
+    <main class="game-grid">
+      <!-- Left: 2D Princess Customer Stage -->
+      <section class="stage-card" aria-label="หน้าร้านและลูกค้าเจ้าหญิง">
+        <svg class="stage-bg" viewBox="0 0 500 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <!-- Fluffy Clouds -->
+          <g fill="#ffffff" opacity="0.85">
+            <circle cx="70" cy="70" r="24"/><circle cx="95" cy="65" r="30"/><circle cx="122" cy="72" r="22"/>
+            <circle cx="380" cy="60" r="22"/><circle cx="405" cy="54" r="28"/><circle cx="430" cy="62" r="20"/>
+          </g>
+          <!-- Fairytale Castle Silhouette -->
+          <g fill="#f3d9fa" stroke="#e599f7" stroke-width="2">
+            <rect x="205" y="130" width="90" height="120" rx="4"/>
+            <rect x="175" y="160" width="35" height="90"/>
+            <rect x="290" y="160" width="35" height="90"/>
+            <polygon points="205,130 250,72 295,130" fill="#fcc2d7" stroke="#f783ac"/>
+            <polygon points="170,160 192.5,115 215,160" fill="#fcc2d7" stroke="#f783ac"/>
+            <polygon points="285,160 307.5,115 330,160" fill="#fcc2d7" stroke="#f783ac"/>
+            <path d="M235,250 L235,205 A15,15 0 0,1 265,205 L265,250 Z" fill="#fff0f6"/>
+          </g>
+          <!-- Pastel hills -->
+          <path d="M0,285 Q130,245 260,285 T500,280 L500,320 L0,320 Z" fill="#d3f9d8" opacity="0.7"/>
+        </svg>
+
+        <!-- Challenge Timer -->
+        <div class="timer-wrap" id="timerWrap" hidden>
+          <div class="timer-header">
+            <span>เวลาโหมด Challenge</span>
+            <span id="timerText">25 วินาที</span>
+          </div>
+          <div class="timer-track">
+            <div class="timer-fill" id="timerFill"></div>
+          </div>
+        </div>
+
+        <!-- Customer Order Speech Bubble -->
+        <div class="order-area">
+          <div class="speech-bubble" id="speechBubble">
+            <div class="order-dish-preview" id="orderDishPreview"></div>
+            <div class="order-details">
+              <div class="order-top-row" id="orderTags"></div>
+              <h2 class="order-menu-name" id="orderMenuName">กำลังรอลูกค้า...</h2>
+              <p class="order-subtext" id="orderSubtext"></p>
+            </div>
+            <button type="button" class="speak-btn" id="speakOrderBtn" title="ฟังเสียงเมนู" aria-label="ฟังเสียงชื่อเมนู">
+              🔊
+            </button>
+          </div>
+        </div>
+
+        <!-- 2D SVG Princess Actor -->
+        <div class="princess-stage">
+          <div class="princess-actor idle" id="princessActor"></div>
+          <div class="princess-nameplate" id="princessNameplate">เจ้าหญิง</div>
+        </div>
+
+        <div class="counter-ledge"></div>
+      </section>
+
+      <!-- Right: Kitchen Counter & Ingredients -->
+      <section class="kitchen-card" aria-label="โต๊ะเตรียมส่วนผสม">
+        <!-- Selected Tray -->
+        <div class="tray-section">
+          <div class="section-header">
+            <h2 class="section-title" id="trayTitle">ถาดผสมของฉัน (เลือกส่วนประกอบ)</h2>
+            <button type="button" class="btn-clear" id="clearTrayBtn" disabled>ล้างถาด</button>
+          </div>
+          <div class="slots-row" id="slotsRow"></div>
+        </div>
+
+        <!-- Ingredient Shelf -->
+        <div>
+          <div class="section-header">
+            <h2 class="section-title">เลือกส่วนประกอบ (แตะเพื่อใส่ถาด)</h2>
+          </div>
+          <div class="ingredients-grid" id="ingredientsGrid"></div>
+        </div>
+
+        <!-- Action Buttons (1 button in Normal mode, 2 buttons in Challenge mode) -->
+        <div class="action-bar">
+          <div class="single-action-wrap" id="normalActionWrap">
+            <button type="button" class="btn btn-make-all" id="btnMakeNormal">
+              ✨ ทำไอศกรีม / ขนม
+            </button>
+          </div>
+          <div class="dual-action-wrap" id="challengeActionWrap" hidden>
+            <button type="button" class="btn btn-make-icecream" id="btnMakeIceCream">
+              🍦 ทำไอศกรีม
+            </button>
+            <button type="button" class="btn btn-make-dessert" id="btnMakeDessert">
+              🍰 ทำขนมหวาน
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Recipe Book & Unlock Modal -->
+  <div class="modal-backdrop" id="bookModal" hidden>
+    <div class="book-modal" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
+      <div class="book-header">
+        <div>
+          <h2 class="book-title" id="bookModalTitle">📖 หนังสือทำขนมและปลดล็อกเมนู</h2>
+          <div style="font-size: 13px; color: #7c4d00;">ดูส่วนผสมของแต่ละเมนู และนำเงินมาซื้อเมนูใหม่ได้จนครบ 20 เมนู</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="coin-badge" style="font-size:17px; padding:4px 12px;">
+            <span>🪙</span>
+            <span id="bookCoinText">30</span>
+          </div>
+          <button type="button" class="btn btn-secondary" id="closeBookBtn" style="background:#fff; border:2px solid #e67700; padding:8px 14px; color:#9c4200;">
+            ปิดหนังสือ ✖
+          </button>
+        </div>
+      </div>
+
+      <div class="book-tabs">
+        <div class="tab-group" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="all">ทั้งหมด (20)</button>
+          <button type="button" class="tab-btn" data-tab="icecream">🍦 ไอศกรีม (10)</button>
+          <button type="button" class="tab-btn" data-tab="dessert">🍰 ขนมหวาน (10)</button>
+        </div>
+        <div id="unlockProgressText" style="font-family:var(--font-display); font-weight:700; font-size:14px; color:var(--brand-dark);"></div>
+      </div>
+
+      <div class="book-grid" id="bookGrid"></div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="resetModal" hidden>
+    <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+      <h2 id="resetTitle" style="margin:0 0 8px; font-family:var(--font-display); color:var(--brand-dark);">เริ่มเกมใหม่ทั้งหมด?</h2>
+      <p style="margin:0; font-size:14.5px; color:var(--muted);">เงินและเมนูที่ปลดล็อกไว้จะกลับไปเป็นค่าเริ่มต้น</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn" id="cancelResetBtn" style="background:#f1f3f5; color:var(--ink); padding:10px 18px;">ยกเลิก</button>
+        <button type="button" class="btn" id="confirmResetBtn" style="background:var(--coral); color:#fff; padding:10px 18px;">เริ่มใหม่เลย</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'disney_princess_sweet_shop_v1';
+      const CHALLENGE_SECONDS = 25;
+
+      // 12 Child-Friendly Ingredients with SVG Artwork
+      const INGREDIENTS = [
+        {
+          id: 'cone',
+          name: 'โคนกรอบ',
+          svg: `<svg viewBox="0 0 64 64"><polygon points="16,20 48,20 32,58" fill="#f59f00" stroke="#b36b00" stroke-width="2.5" stroke-linejoin="round"/><line x1="22" y1="20" x2="36" y2="48" stroke="#d97706" stroke-width="2"/><line x1="34" y1="20" x2="42" y2="36" stroke="#d97706" stroke-width="2"/><line x1="42" y1="20" x2="26" y2="48" stroke="#d97706" stroke-width="2"/></svg>`
+        },
+        {
+          id: 'cup',
+          name: 'ถ้วยแก้ว',
+          svg: `<svg viewBox="0 0 64 64"><path d="M14,22 L50,22 L44,46 C43,50 21,50 20,46 Z" fill="#a5d8ff" stroke="#1c7ed6" stroke-width="2.5"/><rect x="26" y="48" width="12" height="6" fill="#74c0fc" stroke="#1c7ed6" stroke-width="2"/><ellipse cx="32" cy="56" rx="14" ry="3.5" fill="#a5d8ff" stroke="#1c7ed6" stroke-width="2"/></svg>`
+        },
+        {
+          id: 'cake',
+          name: 'แป้งเค้ก',
+          svg: `<svg viewBox="0 0 64 64"><rect x="12" y="26" width="40" height="24" rx="6" fill="#ffd8a8" stroke="#d9480f" stroke-width="2.5"/><path d="M12,37 L52,37" stroke="#fff0f6" stroke-width="4"/><rect x="12" y="26" width="40" height="8" rx="4" fill="#ffe8cc"/></svg>`
+        },
+        {
+          id: 'tart',
+          name: 'แป้งทาร์ต',
+          svg: `<svg viewBox="0 0 64 64"><path d="M10,30 L54,30 L47,48 L17,48 Z" fill="#fcc419" stroke="#b36b00" stroke-width="2.5" stroke-linejoin="round"/><path d="M10,30 Q15,24 21,30 Q26,24 32,30 Q38,24 43,30 Q49,24 54,30" fill="#ffe066" stroke="#b36b00" stroke-width="2"/></svg>`
+        },
+        {
+          id: 'vanilla',
+          name: 'ไอศกรีมวานิลลา',
+          svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="17" fill="#fff9db" stroke="#e67700" stroke-width="2.5"/><path d="M15,38 Q22,45 29,38 Q36,45 43,38 Q48,43 50,36" fill="#fff3bf" stroke="#e67700" stroke-width="2"/><circle cx="26" cy="28" r="2" fill="#ffd43b"/></svg>`
+        },
+        {
+          id: 'strawberry_ice',
+          name: 'ไอศกรีมชมพู',
+          svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="17" fill="#ffdeeb" stroke="#d6336c" stroke-width="2.5"/><circle cx="32" cy="33" r="15" fill="#faa2c1"/><path d="M15,38 Q23,46 32,38 Q41,46 49,38" fill="#faa2c1" stroke="#d6336c" stroke-width="2"/></svg>`
+        },
+        {
+          id: 'choco_ice',
+          name: 'ไอศกรีมช็อกโก',
+          svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="17" fill="#8d5524" stroke="#4a2508" stroke-width="2.5"/><path d="M15,38 Q23,46 32,38 Q41,46 49,38" fill="#8d5524" stroke="#4a2508" stroke-width="2"/><circle cx="26" cy="27" r="3" fill="#a66e38"/></svg>`
+        },
+        {
+          id: 'mint_ice',
+          name: 'ไอศกรีมฟ้ามิ้นต์',
+          svg: `<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="17" fill="#99e9f2" stroke="#0c8599" stroke-width="2.5"/><path d="M15,38 Q23,46 32,38 Q41,46 49,38" fill="#99e9f2" stroke="#0c8599" stroke-width="2"/><circle cx="26" cy="28" r="2" fill="#0b7285"/><circle cx="38" cy="31" r="2" fill="#0b7285"/></svg>`
+        },
+        {
+          id: 'cream',
+          name: 'วิปครีม',
+          svg: `<svg viewBox="0 0 64 64"><path d="M16,44 Q16,32 25,32 Q24,22 32,16 Q40,22 39,32 Q48,32 48,44 Z" fill="#ffffff" stroke="#adb5bd" stroke-width="2.5" stroke-linejoin="round"/><path d="M23,37 Q32,41 41,37" fill="none" stroke="#dee2e6" stroke-width="2"/></svg>`
+        },
+        {
+          id: 'berry',
+          name: 'สตรอว์เบอร์รี',
+          svg: `<svg viewBox="0 0 64 64"><path d="M32,52 C18,46 16,24 26,22 L38,22 C48,24 46,46 32,52 Z" fill="#ff4d6d" stroke="#a4133c" stroke-width="2.5"/><path d="M24,22 L32,15 L40,22 L32,25 Z" fill="#40c057" stroke="#2b8a3e" stroke-width="2"/><circle cx="28" cy="32" r="1.5" fill="#fff3bf"/><circle cx="36" cy="32" r="1.5" fill="#fff3bf"/><circle cx="32" cy="40" r="1.5" fill="#fff3bf"/></svg>`
+        },
+        {
+          id: 'cherry',
+          name: 'เชอร์รีแดง',
+          svg: `<svg viewBox="0 0 64 64"><path d="M32,32 Q36,16 44,12" fill="none" stroke="#2b8a3e" stroke-width="3" stroke-linecap="round"/><ellipse cx="40" cy="14" rx="6" ry="3" fill="#51cf66" stroke="#2b8a3e" stroke-width="1.5"/><circle cx="29" cy="40" r="12" fill="#e03131" stroke="#861313" stroke-width="2.5"/><circle cx="25" cy="36" r="3" fill="#ffc9c9"/></svg>`
+        },
+        {
+          id: 'stars',
+          name: 'ดาวสายรุ้ง',
+          svg: `<svg viewBox="0 0 64 64"><polygon points="22,16 24.5,22 31,22.5 26,27 27.5,33 22,29.5 16.5,33 18,27 13,22.5 19.5,22" fill="#ffd43b" stroke="#e67700" stroke-width="1.8"/><polygon points="43,26 45,31 50,31.5 46,35 47.5,40 43,37 38.5,40 40,35 36,31.5 41,31" fill="#ff85b3" stroke="#c2255c" stroke-width="1.8"/><polygon points="26,38 28,43 33,43.5 29,47 30.5,52 26,49 21.5,52 23,47 19,43.5 24,43" fill="#74c0fc" stroke="#1971c2" stroke-width="1.8"/></svg>`
+        }
+      ];
+
+      const ING_MAP = Object.fromEntries(INGREDIENTS.map(i => [i.id, i]));
+
+      // 20 Menus: 10 Ice Creams + 10 Desserts (Easy=2 items/20 coins, Medium=3 items/40 coins, Hard=4 items/70 coins)
+      const MENUS = [
+        // --- 10 ICE CREAMS ---
+        { id: 'ic1', name: 'โคนวานิลลาเจ้าหญิง', type: 'icecream', difficulty: 'easy', price: 20, unlockCost: 0, defaultUnlocked: true, ingredients: ['cone', 'vanilla'] },
+        { id: 'ic2', name: 'โคนชมพูสตรอว์เบอร์รี', type: 'icecream', difficulty: 'easy', price: 20, unlockCost: 0, defaultUnlocked: true, ingredients: ['cone', 'strawberry_ice'] },
+        { id: 'ic3', name: 'ถ้วยช็อกโกแลตวิเศษ', type: 'icecream', difficulty: 'easy', price: 20, unlockCost: 40, defaultUnlocked: false, ingredients: ['cup', 'choco_ice'] },
+        { id: 'ic4', name: 'ถ้วยเอลซ่าฟ้ามิ้นต์', type: 'icecream', difficulty: 'easy', price: 20, unlockCost: 40, defaultUnlocked: false, ingredients: ['cup', 'mint_ice'] },
+        { id: 'ic5', name: 'ซันเดย์ชมพูวิปครีม', type: 'icecream', difficulty: 'medium', price: 40, unlockCost: 80, defaultUnlocked: false, ingredients: ['cup', 'strawberry_ice', 'cream'] },
+        { id: 'ic6', name: 'โคนช็อกโกเชอร์รีแดง', type: 'icecream', difficulty: 'medium', price: 40, unlockCost: 80, defaultUnlocked: false, ingredients: ['cone', 'choco_ice', 'cherry'] },
+        { id: 'ic7', name: 'โคนวานิลลาดาวสายรุ้ง', type: 'icecream', difficulty: 'medium', price: 40, unlockCost: 80, defaultUnlocked: false, ingredients: ['cone', 'vanilla', 'stars'] },
+        { id: 'ic8', name: 'ซันเดย์ราชินีหิมะ', type: 'icecream', difficulty: 'hard', price: 70, unlockCost: 140, defaultUnlocked: false, ingredients: ['cup', 'mint_ice', 'cream', 'stars'] },
+        { id: 'ic9', name: 'โคนคู่รักปราสาทหวาน', type: 'icecream', difficulty: 'hard', price: 70, unlockCost: 140, defaultUnlocked: false, ingredients: ['cone', 'vanilla', 'strawberry_ice', 'cherry'] },
+        { id: 'ic10', name: 'รอยัลช็อกโกพาเฟต์', type: 'icecream', difficulty: 'hard', price: 70, unlockCost: 140, defaultUnlocked: false, ingredients: ['cup', 'choco_ice', 'cream', 'berry'] },
+
+        // --- 10 DESSERTS ---
+        { id: 'ds1', name: 'เค้กวิปครีมปุยเมฆ', type: 'dessert', difficulty: 'easy', price: 20, unlockCost: 0, defaultUnlocked: true, ingredients: ['cake', 'cream'] },
+        { id: 'ds2', name: 'ทาร์ตสตรอว์เบอร์รีหวาน', type: 'dessert', difficulty: 'easy', price: 20, unlockCost: 0, defaultUnlocked: true, ingredients: ['tart', 'berry'] },
+        { id: 'ds3', name: 'เค้กเชอร์รีสีแดง', type: 'dessert', difficulty: 'easy', price: 20, unlockCost: 40, defaultUnlocked: false, ingredients: ['cake', 'cherry'] },
+        { id: 'ds4', name: 'ทาร์ตดาวสายรุ้ง', type: 'dessert', difficulty: 'easy', price: 20, unlockCost: 40, defaultUnlocked: false, ingredients: ['tart', 'stars'] },
+        { id: 'ds5', name: 'ชอร์ตเค้กสตรอว์เบอร์รี', type: 'dessert', difficulty: 'medium', price: 40, unlockCost: 80, defaultUnlocked: false, ingredients: ['cake', 'cream', 'berry'] },
+        { id: 'ds6', name: 'ทาร์ตวิปครีมเชอร์รี', type: 'dessert', difficulty: 'medium', price: 40, unlockCost: 80, defaultUnlocked: false, ingredients: ['tart', 'cream', 'cherry'] },
+        { id: 'ds7', name: 'เค้กนางฟ้าสายรุ้ง', type: 'dessert', difficulty: 'medium', price: 40, unlockCost: 80, defaultUnlocked: false, ingredients: ['cake', 'cream', 'stars'] },
+        { id: 'ds8', name: 'เค้กปราสาทผลไม้คู่', type: 'dessert', difficulty: 'hard', price: 70, unlockCost: 140, defaultUnlocked: false, ingredients: ['cake', 'cream', 'berry', 'cherry'] },
+        { id: 'ds9', name: 'ทาร์ตคริสตัลสายรุ้ง', type: 'dessert', difficulty: 'hard', price: 70, unlockCost: 140, defaultUnlocked: false, ingredients: ['tart', 'cream', 'berry', 'stars'] },
+        { id: 'ds10', name: 'เค้กไอศกรีมวานิลลา', type: 'dessert', difficulty: 'hard', price: 70, unlockCost: 140, defaultUnlocked: false, ingredients: ['cake', 'vanilla', 'cream', 'cherry'] }
+      ];
+
+      // 8 2D Disney-Themed Princess Characters
+      const PRINCESSES = [
+        { id: 'snow', name: 'เจ้าหญิงสโนว์ไวท์', hair: '#212529', dress: '#3b5bdb', trim: '#ffd43b', crown: '#e03131', skin: '#ffe3d3', style: 'bob' },
+        { id: 'cindy', name: 'เจ้าหญิงซินเดอเรลล่า', hair: '#ffd43b', dress: '#74c0fc', trim: '#e7f5ff', crown: '#4dabf7', skin: '#ffe8d6', style: 'bun' },
+        { id: 'ariel', name: 'เจ้าหญิงแอเรียล', hair: '#e03131', dress: '#38d9a9', trim: '#9775fa', crown: '#ff85b3', skin: '#ffe3d3', style: 'long' },
+        { id: 'belle', name: 'เจ้าหญิงเบลล์', hair: '#6c3c18', dress: '#fcc419', trim: '#fff3bf', crown: '#f59f00', skin: '#ffe5d4', style: 'bun' },
+        { id: 'aurora', name: 'เจ้าหญิงออโรร่า', hair: '#ffe066', dress: '#f783ac', trim: '#ffdeeb', crown: '#fab005', skin: '#ffe8d6', style: 'long' },
+        { id: 'jasmine', name: 'เจ้าหญิงจัสมิน', hair: '#1a1b1e', dress: '#22b8cf', trim: '#ffd43b', crown: '#15aabf', skin: '#f3c6a5', style: 'long' },
+        { id: 'rapunzel', name: 'เจ้าหญิงราพันเซล', hair: '#fcc419', dress: '#ae3ec9', trim: '#f3d9fa', crown: '#ff85b3', skin: '#ffe8d6', style: 'braid' },
+        { id: 'elsa', name: 'ราชินีเอลซ่า', hair: '#fff9db', dress: '#4dabf7', trim: '#e7f5ff', crown: '#99e9f2', skin: '#fff0e6', style: 'braid' }
+      ];
+
+      // Compose 2D Dish Illustration dynamically from its recipe ingredients
+      function renderDishSVG(ingredients) {
+        const has = (id) => ingredients.includes(id);
+        let parts = '';
+
+        // Base layer
+        if (has('cone')) {
+          parts += `<polygon points="30,52 70,52 50,94" fill="#f59f00" stroke="#b36b00" stroke-width="2.5" stroke-linejoin="round"/>
+                    <line x1="37" y1="52" x2="54" y2="82" stroke="#d97706" stroke-width="2"/>
+                    <line x1="63" y1="52" x2="46" y2="82" stroke="#d97706" stroke-width="2"/>`;
+        } else if (has('cup')) {
+          parts += `<path d="M24,54 L76,54 L68,80 C66,85 34,85 32,80 Z" fill="#a5d8ff" stroke="#1c7ed6" stroke-width="2.5"/>
+                    <rect x="43" y="82" width="14" height="6" fill="#74c0fc" stroke="#1c7ed6" stroke-width="2"/>
+                    <ellipse cx="50" cy="91" rx="18" ry="4" fill="#a5d8ff" stroke="#1c7ed6" stroke-width="2"/>`;
+        } else if (has('cake')) {
+          parts += `<ellipse cx="50" cy="86" rx="34" ry="7" fill="#f1f3f5" stroke="#adb5bd" stroke-width="2"/>
+                    <rect x="22" y="54" width="56" height="30" rx="7" fill="#ffd8a8" stroke="#d9480f" stroke-width="2.5"/>
+                    <line x1="22" y1="69" x2="78" y2="69" stroke="#fff0f6" stroke-width="4.5"/>`;
+        } else if (has('tart')) {
+          parts += `<ellipse cx="50" cy="86" rx="34" ry="7" fill="#f1f3f5" stroke="#adb5bd" stroke-width="2"/>
+                    <path d="M20,60 L80,60 L71,82 L29,82 Z" fill="#fcc419" stroke="#b36b00" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M20,60 Q28,53 35,60 Q42,53 50,60 Q58,53 65,60 Q72,53 80,60" fill="#ffe066" stroke="#b36b00" stroke-width="2"/>`;
+        }
+
+        // Scoops
+        const scoops = [];
+        if (has('vanilla')) scoops.push({ fill: '#fff9db', stroke: '#e67700' });
+        if (has('strawberry_ice')) scoops.push({ fill: '#faa2c1', stroke: '#d6336c' });
+        if (has('choco_ice')) scoops.push({ fill: '#8d5524', stroke: '#4a2508' });
+        if (has('mint_ice')) scoops.push({ fill: '#99e9f2', stroke: '#0c8599' });
+
+        if (scoops.length === 1) {
+          parts += `<circle cx="50" cy="43" r="19" fill="${scoops[0].fill}" stroke="${scoops[0].stroke}" stroke-width="2.5"/>`;
+        } else if (scoops.length >= 2) {
+          parts += `<circle cx="39" cy="44" r="16" fill="${scoops[0].fill}" stroke="${scoops[0].stroke}" stroke-width="2.5"/>
+                    <circle cx="61" cy="44" r="16" fill="${scoops[1].fill}" stroke="${scoops[1].stroke}" stroke-width="2.5"/>`;
+        }
+
+        const topY = scoops.length > 0 ? 25 : 44;
+
+        // Whipped cream
+        if (has('cream')) {
+          parts += `<path d="M32,${topY + 14} Q32,${topY + 4} 41,${topY + 4} Q42,${topY - 6} 50,${topY - 10} Q58,${topY - 6} 59,${topY + 4} Q68,${topY + 4} 68,${topY + 14} Z" fill="#ffffff" stroke="#adb5bd" stroke-width="2.2"/>`;
+        }
+
+        // Toppings
+        const fruitY = has('cream') ? topY - 10 : topY;
+        if (has('berry') && has('cherry')) {
+          parts += `<path d="M40,${fruitY + 14} C32,${fruitY + 10} 31,${fruitY - 2} 37,${fruitY - 3} L43,${fruitY - 3} C49,${fruitY - 2} 48,${fruitY + 10} 40,${fruitY + 14} Z" fill="#ff4d6d" stroke="#a4133c" stroke-width="2"/>`;
+          parts += `<circle cx="60" cy="${fruitY + 5}" r="8" fill="#e03131" stroke="#861313" stroke-width="2"/>
+                    <path d="M60,${fruitY - 2} Q65,${fruitY - 12} 70,${fruitY - 14}" fill="none" stroke="#2b8a3e" stroke-width="2.2"/>`;
+        } else if (has('berry')) {
+          parts += `<path d="M50,${fruitY + 14} C40,${fruitY + 10} 39,${fruitY - 4} 46,${fruitY - 5} L54,${fruitY - 5} C61,${fruitY - 4} 60,${fruitY + 10} 50,${fruitY + 14} Z" fill="#ff4d6d" stroke="#a4133c" stroke-width="2"/>
+                    <path d="M45,${fruitY - 5} L50,${fruitY - 10} L55,${fruitY - 5} Z" fill="#40c057" stroke="#2b8a3e" stroke-width="1.5"/>`;
+        } else if (has('cherry')) {
+          parts += `<circle cx="50" cy="${fruitY + 4}" r="9" fill="#e03131" stroke="#861313" stroke-width="2.2"/>
+                    <circle cx="47" cy="${fruitY + 1}" r="2.2" fill="#ffc9c9"/>
+                    <path d="M50,${fruitY - 4} Q55,${fruitY - 15} 62,${fruitY - 16}" fill="none" stroke="#2b8a3e" stroke-width="2.5"/>`;
+        }
+
+        if (has('stars')) {
+          parts += `<polygon points="30,26 32,31 37,31 33,34 34.5,39 30,36 25.5,39 27,34 23,31 28,31" fill="#ffd43b" stroke="#e67700" stroke-width="1.5"/>
+                    <polygon points="70,28 72,33 77,33 73,36 74.5,41 70,38 65.5,41 67,36 63,33 68,33" fill="#ff85b3" stroke="#c2255c" stroke-width="1.5"/>
+                    <circle cx="50" cy="${topY + 8}" r="3" fill="#74c0fc"/>`;
+        }
+
+        return `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">${parts}</svg>`;
+      }
+
+      // Render 2D Princess SVG with Mood ('normal' | 'happy' | 'upset')
+      function renderPrincessSVG(p, mood) {
+        let backHair = '';
+        if (p.style === 'long') {
+          backHair = `<path d="M45,52 C32,75 34,122 44,132 L116,132 C126,122 128,75 115,52 Z" fill="${p.hair}"/>`;
+        } else if (p.style === 'braid') {
+          backHair = `<path d="M98,68 C116,82 118,118 106,136 C98,130 96,105 94,82 Z" fill="${p.hair}" stroke="rgba(0,0,0,0.18)" stroke-width="2"/>`;
+        } else if (p.style === 'bun') {
+          backHair = `<circle cx="80" cy="28" r="18" fill="${p.hair}"/>`;
+        } else {
+          backHair = `<path d="M46,54 C38,76 42,96 54,98 L106,98 C118,96 122,76 114,54 Z" fill="${p.hair}"/>`;
+        }
+
+        let eyesAndMouth = '';
+        if (mood === 'happy') {
+          eyesAndMouth = `
+            <path d="M62,64 Q68,57 74,64" fill="none" stroke="#3b1d2e" stroke-width="3" stroke-linecap="round"/>
+            <path d="M86,64 Q92,57 98,64" fill="none" stroke="#3b1d2e" stroke-width="3" stroke-linecap="round"/>
+            <path d="M71,75 Q80,86 89,75 Z" fill="#ff6b6b" stroke="#3b1d2e" stroke-width="2"/>
+            <path d="M26,42 C26,37 33,37 33,42 C33,37 40,37 40,42 C40,48 33,53 33,53 C33,53 26,48 26,42 Z" fill="#ff4d6d"/>
+            <path d="M122,38 C122,34 128,34 128,38 C128,34 134,34 134,38 C134,43 128,47 128,47 C128,47 122,43 122,38 Z" fill="#ff4d6d"/>
+          `;
+        } else if (mood === 'upset') {
+          eyesAndMouth = `
+            <line x1="61" y1="56" x2="73" y2="60" stroke="#3b1d2e" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="99" y1="56" x2="87" y2="60" stroke="#3b1d2e" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="68" cy="65" r="4" fill="#3b1d2e"/>
+            <circle cx="92" cy="65" r="4" fill="#3b1d2e"/>
+            <path d="M72,81 Q80,73 88,81" fill="none" stroke="#3b1d2e" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M118,52 Q124,62 118,67 Q112,62 118,52 Z" fill="#74c0fc"/>
+          `;
+        } else {
+          eyesAndMouth = `
+            <circle cx="68" cy="64" r="5" fill="#2b1924"/>
+            <circle cx="92" cy="64" r="5" fill="#2b1924"/>
+            <circle cx="66.5" cy="62" r="1.8" fill="#ffffff"/>
+            <circle cx="90.5" cy="62" r="1.8" fill="#ffffff"/>
+            <path d="M73,76 Q80,82 87,76" fill="none" stroke="#c2255c" stroke-width="2.6" stroke-linecap="round"/>
+          `;
+        }
+
+        return `
+          <svg viewBox="0 0 160 180" width="100%" height="100%" aria-hidden="true">
+            ${backHair}
+            <!-- Royal Gown -->
+            <path d="M36,178 C40,128 58,108 80,108 C102,108 120,128 124,178 Z" fill="${p.dress}" stroke="rgba(0,0,0,0.18)" stroke-width="2.5"/>
+            <path d="M62,110 L80,178 L98,110 Z" fill="${p.trim}" opacity="0.85"/>
+            <!-- Puff Sleeves & Bodice -->
+            <circle cx="57" cy="112" r="13" fill="${p.trim}" stroke="${p.dress}" stroke-width="2"/>
+            <circle cx="103" cy="112" r="13" fill="${p.trim}" stroke="${p.dress}" stroke-width="2"/>
+            <path d="M62,98 L98,98 L92,132 L68,132 Z" fill="${p.dress}" stroke="rgba(0,0,0,0.15)" stroke-width="2"/>
+            <!-- Neck -->
+            <rect x="74" y="86" width="12" height="16" rx="5" fill="${p.skin}"/>
+            <!-- Face -->
+            <circle cx="80" cy="64" r="27" fill="${p.skin}" stroke="rgba(0,0,0,0.12)" stroke-width="2"/>
+            <!-- Rosy Cheeks -->
+            <ellipse cx="60" cy="71" rx="5.5" ry="3.2" fill="#ff85b3" opacity="0.55"/>
+            <ellipse cx="100" cy="71" rx="5.5" ry="3.2" fill="#ff85b3" opacity="0.55"/>
+            <!-- Front Bangs -->
+            <path d="M53,60 C54,36 106,36 107,60 C98,48 86,47 80,53 C72,46 60,48 53,60 Z" fill="${p.hair}"/>
+            <!-- Crown / Tiara -->
+            <polygon points="64,39 70,22 80,32 90,22 96,39" fill="${p.crown}" stroke="#b36b00" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="80" cy="33" r="3" fill="#ffffff"/>
+            ${eyesAndMouth}
+          </svg>
+        `;
+      }
+
+      // Browser Audio Synthesis (Web Audio API + SpeechSynthesis)
+      let audioCtx = null;
+      function getAudioCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, duration, type = 'sine', delay = 0, gainVal = 0.14) {
+        if (!state.soundOn) return;
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      const SFX = {
+        pop() { playTone(580, 0.09, 'triangle', 0, 0.14); },
+        remove() { playTone(360, 0.09, 'sine', 0, 0.12); },
+        enter() {
+          playTone(523.25, 0.12, 'triangle', 0, 0.1);
+          playTone(659.25, 0.16, 'triangle', 0.1, 0.1);
+        },
+        success() {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+            playTone(f, 0.18, 'triangle', idx * 0.09, 0.16);
+          });
+        },
+        wrong() {
+          playTone(310, 0.22, 'sawtooth', 0, 0.11);
+          playTone(235, 0.32, 'sawtooth', 0.18, 0.11);
+        },
+        unlock() {
+          [587.33, 739.99, 880, 1174.66].forEach((f, idx) => {
+            playTone(f, 0.2, 'sine', idx * 0.08, 0.16);
+          });
+        },
+        tick() {
+          playTone(880, 0.05, 'sine', 0, 0.06);
+        }
+      };
+
+      function speakThai(text) {
+        if (!state.soundOn || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'th-TH';
+          utter.rate = 0.96;
+          utter.pitch = 1.15;
+          const voices = window.speechSynthesis.getVoices();
+          const thVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('th'));
+          if (thVoice) utter.voice = thVoice;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          // Ignore speech synthesis errors on restricted browsers
+        }
+      }
+
+      // Game State & LocalStorage Persistence
+      const defaultUnlockedIds = MENUS.filter(m => m.defaultUnlocked).map(m => m.id);
+
+      function loadState() {
+        const base = {
+          coins: 30,
+          unlockedIds: [...defaultUnlockedIds],
+          mode: 'normal', // 'normal' | 'challenge'
+          soundOn: true
+        };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.coins === 'number' && parsed.coins >= 0) {
+            base.coins = parsed.coins;
+          }
+          if (Array.isArray(parsed.unlockedIds) && parsed.unlockedIds.length > 0) {
+            const valid = parsed.unlockedIds.filter(id => MENUS.some(m => m.id === id));
+            base.unlockedIds = Array.from(new Set([...defaultUnlockedIds, ...valid]));
+          }
+          if (parsed.mode === 'normal' || parsed.mode === 'challenge') {
+            base.mode = parsed.mode;
+          }
+          if (typeof parsed.soundOn === 'boolean') {
+            base.soundOn = parsed.soundOn;
+          }
+        } catch (e) {
+          // Safe fallback if localStorage is blocked in sandbox
+        }
+        return base;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            coins: state.coins,
+            unlockedIds: state.unlockedIds,
+            mode: state.mode,
+            soundOn: state.soundOn
+          }));
+        } catch (e) {
+          // Safe best-effort persistence
+        }
+      }
+
+      let state = loadState();
+      let currentPrincess = null;
+      let lastPrincessId = null;
+      let currentMenu = null;
+      let selectedTray = [];
+      let isBusy = false; // true during celebration or customer transition
+      let bookTab = 'all';
+
+      // Challenge Timer State
+      let timeLeft = CHALLENGE_SECONDS;
+      let timerInterval = null;
+
+      // DOM Elements
+      const coinBadge = document.getElementById('coinBadge');
+      const coinText = document.getElementById('coinText');
+      const bookCoinText = document.getElementById('bookCoinText');
+      const modeNormalBtn = document.getElementById('modeNormalBtn');
+      const modeChallengeBtn = document.getElementById('modeChallengeBtn');
+      const openBookBtn = document.getElementById('openBookBtn');
+      const bookBtnLabel = document.getElementById('bookBtnLabel');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const resetGameBtn = document.getElementById('resetGameBtn');
+
+      const timerWrap = document.getElementById('timerWrap');
+      const timerText = document.getElementById('timerText');
+      const timerFill = document.getElementById('timerFill');
+
+      const speechBubble = document.getElementById('speechBubble');
+      const orderDishPreview = document.getElementById('orderDishPreview');
+      const orderTags = document.getElementById('orderTags');
+      const orderMenuName = document.getElementById('orderMenuName');
+      const orderSubtext = document.getElementById('orderSubtext');
+      const speakOrderBtn = document.getElementById('speakOrderBtn');
+
+      const princessActor = document.getElementById('princessActor');
+      const princessNameplate = document.getElementById('princessNameplate');
+
+      const trayTitle = document.getElementById('trayTitle');
+      const clearTrayBtn = document.getElementById('clearTrayBtn');
+      const slotsRow = document.getElementById('slotsRow');
+      const ingredientsGrid = document.getElementById('ingredientsGrid');
+
+      const normalActionWrap = document.getElementById('normalActionWrap');
+      const challengeActionWrap = document.getElementById('challengeActionWrap');
+      const btnMakeNormal = document.getElementById('btnMakeNormal');
+      const btnMakeIceCream = document.getElementById('btnMakeIceCream');
+      const btnMakeDessert = document.getElementById('btnMakeDessert');
+
+      const bookModal = document.getElementById('bookModal');
+      const closeBookBtn = document.getElementById('closeBookBtn');
+      const bookGrid = document.getElementById('bookGrid');
+      const unlockProgressText = document.getElementById('unlockProgressText');
+
+      const resetModal = document.getElementById('resetModal');
+      const cancelResetBtn = document.getElementById('cancelResetBtn');
+      const confirmResetBtn = document.getElementById('confirmResetBtn');
+
+      // Helpers
+      function getRewardPrice(menu) {
+        return state.mode === 'challenge' ? Math.round(menu.price * 2.5) : menu.price;
+      }
+
+      function getPenaltyPrice(menu) {
+        return Math.floor(menu.price / 2);
+      }
+
+      function showCoinDelta(amount) {
+        if (amount === 0) return;
+        const badge = document.createElement('span');
+        badge.className = 'coin-delta ' + (amount > 0 ? 'gain' : 'loss');
+        badge.textContent = (amount > 0 ? '+' : '') + amount;
+        coinBadge.appendChild(badge);
+        coinBadge.classList.remove('pop');
+        void coinBadge.offsetWidth;
+        coinBadge.classList.add('pop');
+        setTimeout(() => {
+          coinBadge.classList.remove('pop');
+          badge.remove();
+        }, 1050);
+      }
+
+      function updateHeaderUI() {
+        coinText.textContent = state.coins;
+        bookCoinText.textContent = state.coins;
+        bookBtnLabel.textContent = `หนังสือทำขนม (${state.unlockedIds.length}/${MENUS.length})`;
+        soundIcon.textContent = state.soundOn ? '🔊' : '🔇';
+
+        if (state.mode === 'normal') {
+          modeNormalBtn.className = 'mode-btn active-normal';
+          modeChallengeBtn.className = 'mode-btn';
+          normalActionWrap.hidden = false;
+          challengeActionWrap.hidden = true;
+          timerWrap.hidden = true;
+        } else {
+          modeNormalBtn.className = 'mode-btn';
+          modeChallengeBtn.className = 'mode-btn active-challenge';
+          normalActionWrap.hidden = true;
+          challengeActionWrap.hidden = false;
+          timerWrap.hidden = false;
+        }
+      }
+
+      function renderIngredientsShelf() {
+        ingredientsGrid.innerHTML = '';
+        const maxSlots = currentMenu ? currentMenu.ingredients.length : 4;
+        const full = selectedTray.length >= 4 || isBusy;
+
+        INGREDIENTS.forEach(ing => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ing-card';
+          btn.disabled = full;
+          btn.innerHTML = `<div class="ing-svg">${ing.svg}</div><span class="ing-name">${ing.name}</span>`;
+          btn.addEventListener('click', () => {
+            if (isBusy || selectedTray.length >= 4) return;
+            selectedTray.push(ing.id);
+            SFX.pop();
+            renderTray();
+            renderIngredientsShelf();
+          });
+          ingredientsGrid.appendChild(btn);
+        });
+
+        trayTitle.textContent = currentMenu
+          ? `ถาดผสมของฉัน (ต้องการ ${maxSlots} ชิ้น)`
+          : 'ถาดผสมของฉัน';
+      }
+
+      function renderTray() {
+        slotsRow.innerHTML = '';
+        const needed = currentMenu ? currentMenu.ingredients.length : 2;
+
+        for (let i = 0; i < 4; i++) {
+          const ingId = selectedTray[i];
+          const slot = document.createElement('div');
+
+          if (ingId) {
+            const ing = ING_MAP[ingId];
+            slot.className = 'slot-item filled';
+            slot.setAttribute('role', 'button');
+            slot.setAttribute('tabindex', '0');
+            slot.setAttribute('aria-label', `นำ ${ing.name} ออกจากถาด`);
+            slot.innerHTML = `
+              <span class="slot-remove-badge">−</span>
+              <div class="slot-svg">${ing.svg}</div>
+              <span>${ing.name}</span>
+            `;
+            const removeFn = () => {
+              if (isBusy) return;
+              selectedTray.splice(i, 1);
+              SFX.remove();
+              renderTray();
+              renderIngredientsShelf();
+            };
+            slot.addEventListener('click', removeFn);
+            slot.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                removeFn();
+              }
+            });
+          } else {
+            slot.className = 'slot-item' + (i < needed ? ' required-slot' : '');
+            slot.innerHTML = i < needed ? `<span>ชิ้นที่ ${i + 1}</span>` : `<span>ว่าง</span>`;
+          }
+          slotsRow.appendChild(slot);
+        }
+
+        clearTrayBtn.disabled = selectedTray.length === 0 || isBusy;
+        const disableMake = isBusy || selectedTray.length === 0 || !currentMenu;
+        btnMakeNormal.disabled = disableMake;
+        btnMakeIceCream.disabled = disableMake;
+        btnMakeDessert.disabled = disableMake;
+      }
+
+      function renderOrderBubble(customMessage, moodState = 'normal') {
+        speechBubble.className = 'speech-bubble' + (moodState !== 'normal' ? ' ' + moodState : '');
+        if (!currentMenu) return;
+
+        orderDishPreview.innerHTML = renderDishSVG(currentMenu.ingredients);
+
+        const typeLabel = currentMenu.type === 'icecream' ? '🍦 ไอศกรีม' : '🍰 ขนมหวาน';
+        const typeClass = currentMenu.type === 'icecream' ? 'tag-icecream' : 'tag-dessert';
+
+        const diffMap = {
+          easy: { label: '⭐ ง่าย (2 ชิ้น)', cls: 'tag-easy' },
+          medium: { label: '⭐⭐ ปานกลาง (3 ชิ้น)', cls: 'tag-medium' },
+          hard: { label: '⭐⭐⭐ ยาก (4 ชิ้น)', cls: 'tag-hard' }
+        };
+        const d = diffMap[currentMenu.difficulty];
+
+        orderTags.innerHTML = `
+          <span class="tag ${typeClass}">${typeLabel}</span>
+          <span class="tag ${d.cls}">${d.label}</span>
+        `;
+
+        if (customMessage) {
+          orderMenuName.textContent = customMessage;
+        } else {
+          orderMenuName.textContent = `ขอ "${currentMenu.name}" ค่ะ`;
+        }
+
+        const reward = getRewardPrice(currentMenu);
+        orderSubtext.innerHTML = `
+          <span class="price-pill">🪙 ขายได้ ${reward} เหรียญ${state.mode === 'challenge' ? ' (x2.5)' : ''}</span>
+          <span>จำสูตรไม่ได้ กดดูที่หนังสือทำขนมนะ!</span>
+        `;
+      }
+
+      // Challenge Timer Logic
+      function stopChallengeTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startChallengeTimer() {
+        stopChallengeTimer();
+        if (state.mode !== 'challenge' || !currentMenu) return;
+        timeLeft = CHALLENGE_SECONDS;
+        updateTimerBar();
+
+        timerInterval = setInterval(() => {
+          if (isBusy || !bookModal.hidden || !resetModal.hidden) return;
+          timeLeft = Math.max(0, +(timeLeft - 0.2).toFixed(1));
+          updateTimerBar();
+
+          if (timeLeft > 0 && timeLeft <= 5 && Math.abs(timeLeft - Math.round(timeLeft)) < 0.05) {
+            SFX.tick();
+          }
+
+          if (timeLeft <= 0) {
+            stopChallengeTimer();
+            handleWrongAttempt('หมดเวลาแล้วค่ะ เจ้าหญิงรีบไปก่อนนะ!', true);
+          }
+        }, 200);
+      }
+
+      function updateTimerBar() {
+        const pct = Math.max(0, (timeLeft / CHALLENGE_SECONDS) * 100);
+        timerFill.style.width = pct + '%';
+        timerFill.classList.toggle('urgent', timeLeft <= 7);
+        timerText.textContent = `${Math.ceil(timeLeft)} วินาที`;
+      }
+
+      // Spawn Next Princess Customer
+      function nextCustomer() {
+        stopChallengeTimer();
+        isBusy = true;
+        selectedTray = [];
+
+        // Pick next princess (avoid immediate repeat when possible)
+        const candidates = PRINCESSES.filter(p => p.id !== lastPrincessId);
+        currentPrincess = candidates[Math.floor(Math.random() * candidates.length)] || PRINCESSES[0];
+        lastPrincessId = currentPrincess.id;
+
+        // Randomly pick a menu from unlocked menus
+        const unlockedMenus = MENUS.filter(m => state.unlockedIds.includes(m.id));
+        currentMenu = unlockedMenus[Math.floor(Math.random() * unlockedMenus.length)];
+
+        princessNameplate.textContent = currentPrincess.name;
+        princessActor.innerHTML = renderPrincessSVG(currentPrincess, 'normal');
+        princessActor.className = 'princess-actor enter';
+
+        renderOrderBubble();
+        updateHeaderUI();
+        renderTray();
+        renderIngredientsShelf();
+        SFX.enter();
+
+        setTimeout(() => {
+          princessActor.className = 'princess-actor idle';
+          isBusy = false;
+          renderTray();
+          renderIngredientsShelf();
+          if (state.mode === 'challenge') {
+            startChallengeTimer();
+          }
+        }, 650);
+      }
+
+      // Verify Ingredients Match (Order-Independent Multiset Comparison)
+      function isRecipeMatch(selected, target) {
+        if (selected.length !== target.length) return false;
+        const a = [...selected].sort();
+        const b = [...target].sort();
+        return a.every((val, idx) => val === b[idx]);
+      }
+
+      function handleMakeAttempt(clickedType) {
+        if (isBusy || !currentMenu || selectedTray.length === 0) return;
+
+        const ingredientsCorrect = isRecipeMatch(selectedTray, currentMenu.ingredients);
+        const buttonTypeCorrect = clickedType === 'any' || clickedType === currentMenu.type;
+
+        if (ingredientsCorrect && buttonTypeCorrect) {
+          handleCorrectOrder();
+        } else {
+          let failMsg = 'อุ๊ย! ส่วนผสมยังไม่ตรงตามสูตรนะคะ';
+          if (clickedType !== 'any' && !buttonTypeCorrect) {
+            failMsg = currentMenu.type === 'icecream'
+              ? 'กดผิดปุ่มค่ะ! เมนูนี้ต้องกดปุ่ม "ทำไอศกรีม" นะคะ'
+              : 'กดผิดปุ่มค่ะ! เมนูนี้ต้องกดปุ่ม "ทำขนมหวาน" นะคะ';
+          }
+          handleWrongAttempt(failMsg, state.mode === 'challenge');
+        }
+      }
+
+      function handleCorrectOrder() {
+        isBusy = true;
+        stopChallengeTimer();
+
+        const earned = getRewardPrice(currentMenu);
+        state.coins += earned;
+        saveState();
+
+        SFX.success();
+        showCoinDelta(earned);
+        updateHeaderUI();
+
+        princessActor.innerHTML = renderPrincessSVG(currentPrincess, 'happy');
+        princessActor.className = 'princess-actor happy';
+        renderOrderBubble(`เย้! "${currentMenu.name}" อร่อยถูกใจมากค่ะ (+${earned} เหรียญ)`, 'happy');
+        speakThai('อร่อยมากเลย ขอบคุณนะคะ');
+        renderTray();
+        renderIngredientsShelf();
+
+        setTimeout(() => {
+          princessActor.className = 'princess-actor leave';
+          setTimeout(() => {
+            nextCustomer();
+          }, 620);
+        }, 1450);
+      }
+
+      function handleWrongAttempt(reasonText, forceFlee) {
+        isBusy = true;
+        if (forceFlee) stopChallengeTimer();
+
+        const penalty = getPenaltyPrice(currentMenu);
+        const prevCoins = state.coins;
+        state.coins = Math.max(0, state.coins - penalty);
+        const actualLost = prevCoins - state.coins;
+        saveState();
+
+        SFX.wrong();
+        if (actualLost > 0) {
+          showCoinDelta(-actualLost);
+        }
+        updateHeaderUI();
+
+        princessActor.innerHTML = renderPrincessSVG(currentPrincess, 'upset');
+
+        // Customer flees immediately in Challenge mode OR if player's coins reach 0 in Normal mode
+        const shouldFlee = forceFlee || state.coins === 0;
+
+        if (shouldFlee) {
+          const fleeNote = state.mode === 'challenge'
+            ? `${reasonText} ลูกค้าหนีไปแล้ว!`
+            : `ทำผิดส่วนผสม เงินเหลือ 0 เหรียญ ลูกค้าหนีไปเลย!`;
+          renderOrderBubble(fleeNote, 'upset');
+          speakThai('เสียดายจัง ไปก่อนนะคะ');
+          renderTray();
+          renderIngredientsShelf();
+
+          setTimeout(() => {
+            princessActor.className = 'princess-actor flee';
+            setTimeout(() => {
+              nextCustomer();
+            }, 560);
+          }, 1250);
+        } else {
+          renderOrderBubble(`${reasonText} (หัก ${penalty} เหรียญ ลองใหม่อีกครั้งนะ!)`, 'upset');
+          speakThai('ยังไม่ใช่ส่วนผสมนี้นะคะ ลองดูหนังสือทำขนมสิคะ');
+          selectedTray = [];
+          renderTray();
+          renderIngredientsShelf();
+
+          setTimeout(() => {
+            princessActor.innerHTML = renderPrincessSVG(currentPrincess, 'normal');
+            princessActor.className = 'princess-actor idle';
+            renderOrderBubble();
+            isBusy = false;
+            renderTray();
+            renderIngredientsShelf();
+          }, 1500);
+        }
+      }
+
+      // Mode Switching Anytime
+      function setGameMode(newMode) {
+        if (state.mode === newMode) return;
+        state.mode = newMode;
+        saveState();
+        SFX.pop();
+        updateHeaderUI();
+        renderOrderBubble();
+
+        if (newMode === 'challenge') {
+          if (!isBusy) startChallengeTimer();
+        } else {
+          stopChallengeTimer();
+        }
+      }
+
+      // Recipe Book Rendering & Unlocking
+      function renderRecipeBook() {
+        bookCoinText.textContent = state.coins;
+        const unlockedCount = state.unlockedIds.length;
+        unlockProgressText.textContent = unlockedCount === MENUS.length
+          ? '🎉 ปลดล็อกครบทั้ง 20 เมนูแล้ว! ขายได้ทุกเมนูเลย!'
+          : `ปลดล็อกแล้ว ${unlockedCount} จาก ${MENUS.length} เมนู`;
+
+        const filtered = MENUS.filter(m => bookTab === 'all' ? true : m.type === bookTab);
+        bookGrid.innerHTML = '';
+
+        const diffBadge = {
+          easy: { text: 'ง่าย (2 ชิ้น)', cls: 'tag-easy' },
+          medium: { text: 'ปานกลาง (3 ชิ้น)', cls: 'tag-medium' },
+          hard: { text: 'ยาก (4 ชิ้น)', cls: 'tag-hard' }
+        };
+
+        filtered.forEach(menu => {
+          const isUnlocked = state.unlockedIds.includes(menu.id);
+          const card = document.createElement('div');
+          card.className = 'recipe-card' + (isUnlocked ? '' : ' locked');
+
+          const d = diffBadge[menu.difficulty];
+          const typeTag = menu.type === 'icecream'
+            ? `<span class="tag tag-icecream">🍦 ไอศกรีม</span>`
+            : `<span class="tag tag-dessert">🍰 ขนมหวาน</span>`;
+
+          const ingPills = menu.ingredients.map(id => {
+            const ing = ING_MAP[id];
+            return `<span class="recipe-ing-pill">${ing.svg}<span>${ing.name}</span></span>`;
+          }).join('');
+
+          const canAfford = state.coins >= menu.unlockCost;
+
+          card.innerHTML = `
+            <div class="recipe-top">
+              <div class="recipe-thumb">${renderDishSVG(menu.ingredients)}</div>
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                  ${typeTag}
+                  <span class="tag ${d.cls}">${d.text}</span>
+                </div>
+                <h3 class="recipe-name">${menu.name}</h3>
+                <div style="font-size:12.5px; color:var(--muted); font-weight:600;">
+                  ราคาขาย: <strong style="color:var(--gold-ink);">${menu.price} เหรียญ</strong> (Challenge ${Math.round(menu.price * 2.5)})
+                </div>
+              </div>
+              <button type="button" class="speak-btn recipe-speak" title="ฟังสูตร" aria-label="ฟังชื่อและส่วนผสมของ ${menu.name}">🔊</button>
+            </div>
+            <div class="recipe-ings">${ingPills}</div>
+            <div class="recipe-footer">
+              ${isUnlocked
+                ? `<span class="unlocked-pill">✅ พร้อมขายในร้าน</span>`
+                : `<span style="font-size:12.5px; color:var(--muted); font-weight:600;">ยังไม่ปลดล็อก</span>
+                   <button type="button" class="btn btn-buy" ${canAfford ? '' : 'disabled'}>
+                     🪙 ซื้อสูตร ${menu.unlockCost}
+                   </button>`
+              }
+            </div>
+          `;
+
+          card.querySelector('.recipe-speak').addEventListener('click', () => {
+            const ingNames = menu.ingredients.map(id => ING_MAP[id].name).join(' และ ');
+            speakThai(`${menu.name} ใช้ส่วนผสมคือ ${ingNames}`);
+          });
+
+          if (!isUnlocked) {
+            const buyBtn = card.querySelector('.btn-buy');
+            buyBtn.addEventListener('click', () => {
+              if (state.coins < menu.unlockCost) return;
+              state.coins -= menu.unlockCost;
+              state.unlockedIds.push(menu.id);
+              saveState();
+              SFX.unlock();
+              showCoinDelta(-menu.unlockCost);
+              updateHeaderUI();
+              renderRecipeBook();
+            });
+          }
+
+          bookGrid.appendChild(card);
+        });
+      }
+
+      // Event Listeners
+      modeNormalBtn.addEventListener('click', () => setGameMode('normal'));
+      modeChallengeBtn.addEventListener('click', () => setGameMode('challenge'));
+
+      clearTrayBtn.addEventListener('click', () => {
+        if (isBusy) return;
+        selectedTray = [];
+        SFX.remove();
+        renderTray();
+        renderIngredientsShelf();
+      });
+
+      btnMakeNormal.addEventListener('click', () => handleMakeAttempt('any'));
+      btnMakeIceCream.addEventListener('click', () => handleMakeAttempt('icecream'));
+      btnMakeDessert.addEventListener('click', () => handleMakeAttempt('dessert'));
+
+      speakOrderBtn.addEventListener('click', () => {
+        if (!currentMenu) return;
+        const cat = currentMenu.type === 'icecream' ? 'เมนูไอศกรีม' : 'เมนูขนมหวาน';
+        speakThai(`${currentPrincess.name} สั่ง ${cat} ${currentMenu.name} ใช้ส่วนประกอบ ${currentMenu.ingredients.length} ชิ้นค่ะ`);
+      });
+
+      openBookBtn.addEventListener('click', () => {
+        SFX.pop();
+        renderRecipeBook();
+        bookModal.hidden = false;
+      });
+
+      closeBookBtn.addEventListener('click', () => {
+        SFX.pop();
+        bookModal.hidden = true;
+      });
+
+      bookModal.addEventListener('click', (e) => {
+        if (e.target === bookModal) bookModal.hidden = true;
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          bookTab = btn.dataset.tab;
+          SFX.pop();
+          renderRecipeBook();
+        });
+      });
+
+      soundToggleBtn.addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        if (!state.soundOn && 'speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        saveState();
+        updateHeaderUI();
+        if (state.soundOn) SFX.pop();
+      });
+
+      resetGameBtn.addEventListener('click', () => {
+        resetModal.hidden = false;
+      });
+
+      cancelResetBtn.addEventListener('click', () => {
+        resetModal.hidden = true;
+      });
+
+      confirmResetBtn.addEventListener('click', () => {
+        resetModal.hidden = true;
+        state = {
+          coins: 30,
+          unlockedIds: [...defaultUnlockedIds],
+          mode: 'normal',
+          soundOn: state.soundOn
+        };
+        saveState();
+        nextCustomer();
+      });
+
+      // Stop speech when leaving page
+      const cancelSpeech = () => {
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      };
+      document.querySelectorAll('a[href="index.html"]').forEach(link => {
+        link.addEventListener('click', cancelSpeech);
+      });
+      window.addEventListener('pagehide', cancelSpeech);
+
+      // Boot Game
+      updateHeaderUI();
+      nextCustomer();
+    })();
+  </script>
+</body>
+</html>

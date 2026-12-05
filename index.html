@@ -123,6 +123,17 @@ h1 {
   color: #fff;
   box-shadow: 0 5px 0 #4d227944;
 }
+.btn-lang {
+  text-decoration: none;
+  background: #eef6ff;
+  border: 2px solid #b8d8ff;
+  color: #164f9c;
+  box-shadow: 0 4px 0 #164f9c1c;
+}
+.btn-lang:hover {
+  background: #e1effe;
+  transform: translateY(-2px);
+}
 .sound-setting {
   display: inline-flex;
   align-items: center;
@@ -145,31 +156,6 @@ h1 {
   font-size: .82rem;
   color: var(--muted);
   min-height: 1.3em;
-}
-
-.filters {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 18px 0 18px;
-}
-.filter-btn {
-  border: 2px solid #e2d1f8;
-  background: #ffffffd9;
-  color: var(--purple-dark);
-  border-radius: 999px;
-  padding: 9px 18px;
-  min-height: 42px;
-  font-weight: bold;
-  transition: background .15s, transform .15s;
-}
-.filter-btn:hover { transform: translateY(-2px); }
-.filter-btn[aria-pressed="true"] {
-  background: var(--purple);
-  border-color: var(--purple);
-  color: #fff;
-  box-shadow: 0 4px 12px #7342b838;
 }
 
 .grid {
@@ -374,20 +360,17 @@ footer {
         <input type="checkbox" id="soundToggle" checked>
         เปิดเสียงอ่านชื่อเกม
       </label>
+      <a class="btn btn-lang" id="langSwitchBtn" href="index_en.html" aria-label="Switch to English games">
+        🇬🇧 English (9 Games)
+      </a>
     </div>
     <p class="sound-note" id="soundNote" role="status" aria-live="polite"></p>
   </header>
 
-  <nav class="filters" aria-label="กรองรายการเกมตามภาษา">
-    <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">ทั้งหมด (19 เกม)</button>
-    <button class="filter-btn" type="button" data-filter="th" aria-pressed="false">ภาษาไทย (10 เกม)</button>
-    <button class="filter-btn" type="button" data-filter="en" aria-pressed="false">English (9 เกม)</button>
-  </nav>
-
-  <main class="grid" id="gameGrid" aria-label="รายการเกมทั้งหมด"></main>
+  <main class="grid" id="gameGrid" aria-label="รายการเกมภาษาไทยทั้งหมด"></main>
 
   <footer>
-    <strong>โครงการเกมเจ้าหญิงพัฒนาทักษะเด็กอนุบาล (Single-File HTML Games) — เวอร์ชันแอปพลิเคชัน v1.5.0</strong><br>
+    <strong>โครงการเกมเจ้าหญิงพัฒนาทักษะเด็กอนุบาล (Single-File HTML Games) — เวอร์ชันแอปพลิเคชัน v1.6.0</strong><br>
     แต่ละเกมอยู่ในไฟล์ HTML เพียงไฟล์เดียว • วาดภาพประกอบทั้งหมดด้วยโค้ด SVG • ใช้เสียงพูด Web Speech API และเสียงดนตรีสังเคราะห์ Web Audio API โดยไม่พึ่งพาไฟล์ภายนอก
   </footer>
 </div>
@@ -399,10 +382,136 @@ const $ = id => document.getElementById(id);
 
 const GAMES = [
   {
+    id: "icecream_shop",
+    href: "icecream_shop.html",
+    lang: "th",
+    isNew: true,
+    title: "ร้านไอศกรีมเจ้าหญิงดิสนีย์",
+    skill: "ทำขนมตามสูตรและการนับเหรียญ (Shop & Recipe)",
+    description: "เปิดร้านไอศกรีมและขนมหวานต้อนรับเจ้าหญิงดิสนีย์ เลือกส่วนผสมตามสูตรให้ถูกต้อง สะสมเหรียญปลดล็อกเมนูใหม่ครบ 20 เมนู พร้อมโหมดปกติและโหมด Challenge",
+    speech: "เกมร้านไอศกรีมเจ้าหญิงดิสนีย์ มาเลือกส่วนผสมทำไอศกรีมแสนอร่อยเสิร์ฟเจ้าหญิงตามสูตร และสะสมเหรียญปลดล็อกเมนูใหม่กันนะจ๊ะ",
+    bg: "linear-gradient(150deg, #ffe3ef, #fff3d6 55%, #e3f9ef)",
+    svg: `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="iceGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fffef0" stop-opacity=".95"/>
+          <stop offset="100%" stop-color="#ffd6e7" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="110" cy="68" r="56" fill="url(#iceGlow)"/>
+      <!-- Twinkling sparkles -->
+      <g fill="#f59f00">
+        <circle cx="34" cy="28" r="3"/><circle cx="186" cy="30" r="3"/>
+        <polygon points="184,48 186,53 191,54 186,55 184,60 182,55 177,54 182,53"/>
+        <polygon points="38,88 40,93 45,94 40,95 38,100 36,95 31,94 36,93"/>
+      </g>
+      <!-- Waffle Cone -->
+      <polygon points="84,74 136,74 110,130" fill="#f6a944" stroke="#b86510" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M92 84 L128 84 M98 98 L122 98 M104 112 L116 112 M100 74 L112 122 M120 74 L108 122" stroke="#d47a1c" stroke-width="1.6" opacity=".6"/>
+      <!-- Ice cream scoops -->
+      <circle cx="92" cy="64" r="20" fill="#ff8ec4" stroke="#d64186" stroke-width="2.2"/>
+      <circle cx="128" cy="64" r="20" fill="#a5f3d0" stroke="#18986b" stroke-width="2.2"/>
+      <circle cx="110" cy="46" r="22" fill="#fff3b0" stroke="#e09f1f" stroke-width="2.2"/>
+      <!-- Sprinkles -->
+      <line x1="102" y1="42" x2="108" y2="45" stroke="#ff5fa2" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="115" y1="39" x2="120" y2="43" stroke="#63c5ff" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="86" y1="62" x2="92" y2="66" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="126" y1="60" x2="132" y2="65" stroke="#ff85b3" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Cherry & Mini Crown -->
+      <circle cx="110" cy="22" r="7" fill="#e63946" stroke="#a4161a" stroke-width="1.8"/>
+      <path d="M110 15 Q116 8 123 11" fill="none" stroke="#40916c" stroke-width="2" stroke-linecap="round"/>
+      <g transform="translate(162 96)">
+        <circle cx="0" cy="0" r="14" fill="#ffd43b" stroke="#e67700" stroke-width="2"/>
+        <polygon points="0,-7 2,-2 7,-1.5 3.5,2 4.5,7 0,4.5 -4.5,7 -3.5,2 -7,-1.5 -2,-2" fill="#fff9db"/>
+      </g>
+    </svg>`
+  },
+  {
+    id: "shoes_shop",
+    href: "shoes_shop.html",
+    lang: "th",
+    isNew: true,
+    title: "ร้านรองเท้า DIY เจ้าหญิง",
+    skill: "ออกแบบสร้างสรรค์และจับคู่สูตร (DIY Design)",
+    description: "ออกแบบและประกอบรองเท้าแสนสวยตามใจเจ้าหญิงลูกค้า เลือกรูปทรง สีสัน และของตกแต่งแสนน่ารัก ขายรับเหรียญและปลดล็อกสูตรรองเท้าใหม่ๆ",
+    speech: "เกมร้านรองเท้า ดีไอวาย เจ้าหญิง มาออกแบบและประกอบรองเท้าแก้วแสนสวยตามออเดอร์ให้เจ้าหญิงกันนะจ๊ะ",
+    bg: "linear-gradient(150deg, #f3e5ff, #ffe4f2 55%, #e3f2ff)",
+    svg: `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="shoeGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="50%" stop-color="#bae6fd"/>
+          <stop offset="100%" stop-color="#f9a8d4"/>
+        </linearGradient>
+      </defs>
+      <!-- Cushion -->
+      <ellipse cx="110" cy="108" rx="74" ry="18" fill="#f3d9fa" stroke="#b17fe0" stroke-width="2.5"/>
+      <ellipse cx="110" cy="104" rx="64" ry="12" fill="#fce7f3"/>
+      <!-- Princess Heel Shoe -->
+      <path d="M56 82 L64 98 L74 98 L72 78 C86 84 102 98 134 98 C156 98 172 90 172 78 C172 68 156 64 134 68 C112 72 96 52 80 42 C68 50 58 66 56 82 Z" fill="url(#shoeGlass)" stroke="#7c3aed" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- Ribbon Bow -->
+      <g transform="translate(142 70)">
+        <ellipse cx="-8" cy="-4" rx="8" ry="5" fill="#ff7eb6" stroke="#c8377c" stroke-width="1.5" transform="rotate(-20)"/>
+        <ellipse cx="8" cy="-4" rx="8" ry="5" fill="#ff7eb6" stroke="#c8377c" stroke-width="1.5" transform="rotate(20)"/>
+        <circle cx="0" cy="-3" r="4" fill="#fcd34d" stroke="#d97706" stroke-width="1.5"/>
+      </g>
+      <!-- Mini Tiara floating above -->
+      <g transform="translate(110 26)">
+        <path d="M-18 8 L-14 -6 L-5 2 L0 -10 L5 2 L14 -6 L18 8 Z" fill="#ffd43b" stroke="#c98a14" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="0" cy="-1" r="2.8" fill="#ec4899"/>
+      </g>
+      <!-- Sparkles -->
+      <g fill="#f59f00">
+        <circle cx="42" cy="40" r="3"/><circle cx="182" cy="44" r="3"/>
+        <polygon points="178,24 180,29 185,30 180,31 178,36 176,31 171,30 176,29"/>
+      </g>
+    </svg>`
+  },
+  {
+    id: "mushroom_power",
+    href: "mushroom_power.html",
+    lang: "th",
+    isNew: true,
+    title: "เจ้าหญิงผจญภัย 5 อาณาจักร (พลังเห็ดวิเศษ)",
+    skill: "ผจญภัย 2D และการควบคุมทิศทาง (2D Adventure)",
+    description: "ผจญภัยตะลุยด่าน 2D ข้าม 5 อาณาจักรมหัศจรรย์ กระโดดโขกบล็อกเก็บเหรียญ สมบัติลับ และพลังเห็ดวิเศษ 8 ชนิดทั้งพลังแข็งแกร่ง วิ่งไว บินได้ และยิงลูกไฟ",
+    speech: "เกมเจ้าหญิงผจญภัย 5 อาณาจักร พลังเห็ดวิเศษ มาช่วยเจ้าหญิงกระโดดเก็บเหรียญ สมบัติ และเห็ดวิเศษตะลุยด่านทั้งห้าอาณาจักรกันนะจ๊ะ",
+    bg: "linear-gradient(150deg, #dcfce7, #e0f2fe 55%, #fce7f3)",
+    svg: `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Sky clouds -->
+      <g fill="#fff" opacity=".85">
+        <circle cx="42" cy="30" r="10"/><circle cx="54" cy="27" r="12"/><circle cx="66" cy="31" r="9"/>
+        <circle cx="164" cy="26" r="9"/><circle cx="176" cy="24" r="11"/>
+      </g>
+      <!-- Ground platform -->
+      <rect x="16" y="104" width="188" height="22" rx="8" fill="#4ade80" stroke="#16a34a" stroke-width="2.5"/>
+      <rect x="16" y="114" width="188" height="12" rx="6" fill="#a16207" opacity=".45"/>
+      <!-- ? Block -->
+      <rect x="94" y="32" width="32" height="32" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>
+      <text x="110" y="55" text-anchor="middle" font-size="22" font-weight="900" fill="#78350f">?</text>
+      <!-- Magic Red Mushroom -->
+      <g transform="translate(152 86)">
+        <rect x="-7" y="4" width="14" height="14" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+        <path d="M-16 6 C-16 -12 16 -12 16 6 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+        <circle cx="-6" cy="-2" r="3.5" fill="#fff"/><circle cx="6" cy="-1" r="3" fill="#fff"/>
+      </g>
+      <!-- Floating Coin -->
+      <circle cx="62" cy="48" r="10" fill="#ffd43b" stroke="#d97706" stroke-width="2"/>
+      <rect x="60" y="43" width="4" height="10" rx="2" fill="#fff9db"/>
+      <!-- Mini Princess hero -->
+      <g transform="translate(62 94)">
+        <polygon points="-11,10 11,10 7,-7 -7,-7" fill="#ec4899" stroke="#be185d" stroke-width="1.5"/>
+        <circle cx="0" cy="-15" r="10" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+        <polygon points="-7,-23 -4,-30 0,-25 4,-30 7,-23" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/>
+        <circle cx="-3.5" cy="-15" r="1.5" fill="#333"/><circle cx="3.5" cy="-15" r="1.5" fill="#333"/>
+      </g>
+    </svg>`
+  },
+  {
     id: "maze2",
     href: "maze2.html",
     lang: "th",
-    isNew: true,
+    isNew: false,
     title: "เขาวงกตเจ้าหญิง 2 — ผจญภัย 6 อาณาจักร",
     skill: "เขาวงกตและการสังเกต (Maze & Odd One Out)",
     description: "ผจญภัยในเขาวงกต 6 อาณาจักรเทพนิยาย หลบกับดักและมอนสเตอร์ ตามหาสัญลักษณ์วิเศษ 3 อย่าง พร้อมตอบปริศนาภาพไหนไม่เหมือนเพื่อนเพื่อเปิดประตูทางออก",
@@ -754,299 +863,11 @@ const GAMES = [
       <circle cx="54" cy="34" r="9" fill="#e84e98"/>
       <polygon points="168,94 176,108 160,108" fill="#169868"/>
     </svg>`
-  },
-  {
-    id: "maze2_en",
-    href: "maze2_en.html",
-    lang: "en",
-    isNew: true,
-    title: "Princess Maze 2 — 6 Royal Realms & Puzzles",
-    skill: "Maze & Odd One Out (EN)",
-    description: "เวอร์ชันภาษาอังกฤษของเกมเขาวงกตเจ้าหญิง 2 ผจญภัย 6 อาณาจักร หลบมอนสเตอร์และกับดัก เก็บสัญลักษณ์วิเศษและตอบปริศนาภาพไหนไม่เหมือนเพื่อนเป็นภาษาอังกฤษ",
-    speech: "Princess Maze 2: Six Royal Realms and Puzzles. Guide the princess through six magical mazes, dodge traps, and solve odd-one-out puzzles in English!",
-    speechLang: "en-US",
-    bg: "linear-gradient(150deg, #e0f2ff, #fce8f6 55%, #fff5d6)",
-    svg: `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <radialGradient id="maze2GlowEn" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fffbe0" stop-opacity=".95"/>
-          <stop offset="100%" stop-color="#ffe066" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <rect x="20" y="14" width="180" height="112" rx="14" fill="#eef6ff" stroke="#2d6cdf" stroke-width="3.5"/>
-      <rect x="34" y="34" width="52" height="10" fill="#6ba2db"/><rect x="34" y="24" width="52" height="12" rx="4" fill="#dcf0ff" stroke="#85bce9" stroke-width="1.5"/>
-      <rect x="112" y="34" width="58" height="10" fill="#6ba2db"/><rect x="112" y="24" width="58" height="12" rx="4" fill="#dcf0ff" stroke="#85bce9" stroke-width="1.5"/>
-      <rect x="74" y="72" width="64" height="10" fill="#6ba2db"/><rect x="74" y="62" width="64" height="12" rx="4" fill="#dcf0ff" stroke="#85bce9" stroke-width="1.5"/>
-      <path d="M52 104 H102 V86 H162 V52" fill="none" stroke="#ffb703" stroke-width="3.5" stroke-dasharray="5 5" stroke-linecap="round"/>
-      <circle cx="102" cy="86" r="14" fill="url(#maze2GlowEn)"/>
-      <polygon points="94,83 98,77 106,77 110,83 102,94" fill="#c77dff" stroke="#7b2cbf" stroke-width="1.8"/>
-      <g transform="translate(168 48)">
-        <rect x="-15" y="-22" width="30" height="30" rx="4" fill="#cbe2f8" stroke="#2d6cdf" stroke-width="1.8"/>
-        <polygon points="-17,-22 0,-36 17,-22" fill="#ff8fc7" stroke="#d64186" stroke-width="1.5"/>
-        <path d="M-8,8 V-6 Q0,-16 8,-6 V8 Z" fill="#fff7c2" stroke="#f4a300" stroke-width="2"/>
-      </g>
-      <g transform="translate(52 102)">
-        <ellipse cx="0" cy="12" rx="14" ry="4" fill="#000" opacity=".15"/>
-        <polygon points="-11,10 11,10 7,-6 -7,-6" fill="#ff5fa2"/>
-        <rect x="-9" y="-22" width="18" height="17" rx="4" fill="#ffd6a5"/>
-        <rect x="-10" y="-26" width="20" height="7" rx="3" fill="#ffe066"/>
-        <polygon points="-6,-26 -6,-32 -2,-29 0,-34 2,-29 6,-32 6,-26" fill="#ffd23f" stroke="#c98a00" stroke-width="1.2"/>
-        <circle cx="-4" cy="-14" r="1.6" fill="#3b2a20"/><circle cx="4" cy="-14" r="1.6" fill="#3b2a20"/>
-        <path d="M-3,-9 Q0,-7 3,-9" stroke="#3b2a20" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-      </g>
-      <g transform="translate(164 102)">
-        <rect x="-12" y="-14" width="24" height="22" rx="5" fill="#9b5de5" stroke="#6a2bb0" stroke-width="1.8"/>
-        <circle cx="-4" cy="-5" r="2.2" fill="#fff"/><circle cx="4" cy="-5" r="2.2" fill="#fff"/>
-        <circle cx="-4" cy="-5" r="1" fill="#222"/><circle cx="4" cy="-5" r="1" fill="#222"/>
-      </g>
-      <rect x="18" y="16" width="34" height="24" rx="8" fill="#e8f1ff" stroke="#2d6cdf" stroke-width="2.5"/>
-      <text x="35" y="33" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4fa8">EN</text>
-    </svg>`
-  },
-  {
-    id: "clock_en",
-    href: "clock_en.html",
-    lang: "en",
-    isNew: false,
-    title: "Princess Clock Castle — Learn to Tell Time",
-    skill: "Telling Time & Clock Hands (EN)",
-    description: "เวอร์ชันภาษาอังกฤษของเกมปราสาทเจ้าหญิงเรียนรู้เวลา ฝึกอ่านนาฬิกาแบบเข็มและตัวเลข AM/PM และสะสมดาวกับซินเดอเรลลา พร้อมเสียงพากย์ภาษาอังกฤษ",
-    speech: "Princess Clock Castle. Practice telling time with Cinderella and collect stars in English!",
-    speechLang: "en-US",
-    bg: "linear-gradient(150deg, #f0f7ff, #fceaf4 55%, #e4faf0)",
-    svg: `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <radialGradient id="clockGlowEn" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fffdf0"/>
-          <stop offset="100%" stop-color="#e8f1ff"/>
-        </radialGradient>
-      </defs>
-      <!-- Twinkling stars -->
-      <g fill="#fde047">
-        <circle cx="192" cy="28" r="3"/>
-        <circle cx="34" cy="116" r="2"/>
-        <circle cx="188" cy="112" r="2.5"/>
-        <polygon points="184,20 186,25 191,26 186,27 184,32 182,27 177,26 182,25"/>
-      </g>
-      <!-- Castle turrets backdrop -->
-      <g opacity=".85">
-        <rect x="36" y="60" width="30" height="66" rx="4" fill="#cbe2f8"/>
-        <path d="M30 60 L51 28 L72 60 Z" fill="#6ba2db"/>
-        <rect x="154" y="60" width="30" height="66" rx="4" fill="#cbe2f8"/>
-        <path d="M148 60 L169 28 L190 60 Z" fill="#6ba2db"/>
-        <rect x="62" y="78" width="96" height="48" fill="#e0effc"/>
-      </g>
-      <!-- Clock tower center circle -->
-      <circle cx="110" cy="74" r="50" fill="#e3effc" stroke="#2d6cdf" stroke-width="3"/>
-      <circle cx="110" cy="74" r="44" fill="url(#clockGlowEn)" stroke="#a5c9f5" stroke-width="2"/>
-      <!-- Hour dots / marks -->
-      <circle cx="110" cy="37" r="3" fill="#c84279"/>
-      <circle cx="147" cy="74" r="3" fill="#2d6cdf"/>
-      <circle cx="110" cy="111" r="3" fill="#2d6cdf"/>
-      <circle cx="73" cy="74" r="3" fill="#2d6cdf"/>
-      <!-- Hour and Minute hands (7:00) -->
-      <line x1="110" y1="74" x2="94" y2="96" stroke="#c84279" stroke-width="5" stroke-linecap="round"/>
-      <line x1="110" y1="74" x2="110" y2="44" stroke="#186bad" stroke-width="3.5" stroke-linecap="round"/>
-      <!-- Center Pin -->
-      <circle cx="110" cy="74" r="5" fill="#f4be3b" stroke="#fff" stroke-width="1.5"/>
-      <!-- Mini Princess Tiara on top of clock -->
-      <path d="M96 29 L100 20 L110 25 L120 20 L124 29 Z" fill="#fcd34d" stroke="#d97706" stroke-width="1.5"/>
-      <circle cx="110" cy="24" r="2" fill="#ec4899"/>
-      <!-- Digital time pill -->
-      <rect x="75" y="118" width="70" height="18" rx="9" fill="#2d6cdf" stroke="#fff" stroke-width="1.5"/>
-      <text x="110" y="131" text-anchor="middle" font-size="10" font-weight="900" fill="#fff" font-family="monospace">07:00 AM</text>
-      <!-- EN Badge -->
-      <rect x="18" y="18" width="34" height="24" rx="8" fill="#e8f1ff" stroke="#2d6cdf" stroke-width="2.5"/>
-      <text x="35" y="35" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4fa8">EN</text>
-    </svg>`
-  },
-  {
-    id: "math_scale_en",
-    href: "math_scale_en.html",
-    lang: "en",
-    isNew: false,
-    title: "Princess Fruit Scale — Make 10!",
-    skill: "Math & Balance Scale (EN)",
-    description: "เวอร์ชันภาษาอังกฤษของเกมตาชั่งผลไม้ 10 ลูก เลือกผลไม้ขึ้นตาชั่งให้ได้ครบ 10 พอดี พร้อมเสียงพากย์ภาษาอังกฤษ",
-    speech: "Princess Fruit Scale Make Ten. Help the princess place fruit baskets on the magic scale to make ten in English!",
-    speechLang: "en-US",
-    bg: "linear-gradient(150deg, #f0f7ff, #fceaf4 55%, #e4faf0)",
-    svg: `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="28" cy="22" r="3" fill="#fff" opacity=".7"/>
-      <circle cx="195" cy="25" r="2.5" fill="#fff" opacity=".6"/>
-      <rect x="70" y="85" width="80" height="42" rx="14" fill="#ffd5e5" stroke="#2d6cdf" stroke-width="3"/>
-      <rect x="100" y="70" width="20" height="18" fill="#f3bccd" stroke="#2d6cdf" stroke-width="2.5"/>
-      <path d="M45 70 Q110 82 175 70 L170 65 Q110 74 50 65 Z" fill="#ffd978" stroke="#c9a45e" stroke-width="2.5"/>
-      <g transform="translate(68 52)">
-        <circle cx="0" cy="0" r="14" fill="#ff9b24" stroke="#d97408" stroke-width="2"/>
-        <path d="M0 -14 Q6 -22 12 -16 Q4 -14 0 -14" fill="#69b84e"/>
-        <circle cx="-3" cy="-4" r="2.5" fill="#fff" opacity=".5"/>
-      </g>
-      <g transform="translate(108 48)">
-        <path d="M0 -13 C-9 -20 -18 -8 -12 7 C-8 17 0 17 0 17 C0 17 8 17 12 7 C18 -8 9 -20 0 -13Z" fill="#ee546a" stroke="#c53247" stroke-width="2"/>
-        <path d="M0 -13 Q3 -20 8 -17 Q4 -13 0 -13" fill="#64b34f"/>
-        <circle cx="-4" cy="-3" r="2" fill="#fff" opacity=".5"/>
-      </g>
-      <g transform="translate(148 54)">
-        <path d="M0 -12 C-10 -12 -14 0 -8 8 C-3 15 0 16 0 16 C0 16 3 15 8 8 C14 0 10 -12 0 -12Z" fill="#f35774" stroke="#d83b5b" stroke-width="2"/>
-        <path d="M0 -12 L-6 -17 L-2 -12 L0 -17 L2 -12 L6 -17Z" fill="#63b653"/>
-        <circle cx="-2" cy="0" r="1" fill="#ffe4a5"/><circle cx="2" cy="4" r="1" fill="#ffe4a5"/><circle cx="-1" cy="7" r="1" fill="#ffe4a5"/>
-      </g>
-      <circle cx="110" cy="106" r="18" fill="#fff" stroke="#2d6cdf" stroke-width="2.5"/>
-      <circle cx="110" cy="94" r="6" fill="#e6f9ef" stroke="#16875b" stroke-width="1.5"/>
-      <text x="110" y="98" text-anchor="middle" font-size="8" font-weight="900" fill="#117a4b">10</text>
-      <path d="M109 106 L110 98 L111 106 Z" fill="#2d6cdf"/>
-      <circle cx="110" cy="106" r="3" fill="#2d6cdf"/>
-      <text x="110" y="119" text-anchor="middle" font-size="10" font-weight="900" fill="#1d4fa8">= 10</text>
-      <rect x="18" y="18" width="34" height="24" rx="8" fill="#e8f1ff" stroke="#2d6cdf" stroke-width="2.5"/>
-      <text x="35" y="35" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4fa8">EN</text>
-    </svg>`
-  },
-  {
-    id: "pattern_ariel_en",
-    href: "pattern_ariel_en.html",
-    lang: "en",
-    isNew: false,
-    title: "Ariel's Pearl Necklace",
-    skill: "Patterns & Sequences (EN)",
-    description: "เวอร์ชันภาษาอังกฤษของเกมสร้อยไข่มุกของแอเรียล ฝึกคำศัพท์โลกใต้ทะเลและทักษะการสังเกตแบบรูปภาษาอังกฤษ",
-    speech: "Ariel's Pearl Necklace. Look at the pattern of pearls, shells, and starfish, and help Princess Ariel finish her necklace!",
-    speechLang: "en-US",
-    bg: "linear-gradient(150deg, #c7f6fa, #85d9eb 60%, #4da7cb)",
-    svg: `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="32" cy="30" r="6" fill="#fff" opacity=".5"/>
-      <path d="M22 45 Q110 115 198 45" fill="none" stroke="#f6c445" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="48" cy="64" r="18" fill="#fbf8ff" stroke="#b9a6e0" stroke-width="3.5"/>
-      <circle cx="42" cy="58" r="5" fill="#fff"/>
-      <g transform="translate(88 76)">
-        <path d="M0 16 C-16 14 -22 2 -20 -8 C-18 -20 -8 -26 0 -26 C8 -26 18 -20 20 -8 C22 2 16 14 0 16Z" fill="#ffa3c7" stroke="#d9568f" stroke-width="3.5"/>
-        <path d="M0 14 V-22 M0 14 L-11 -18 M0 14 L11 -18" stroke="#d9568f" stroke-width="2.5" stroke-linecap="round"/>
-      </g>
-      <g transform="translate(132 76)">
-        <path d="M0 -22 L6 -6 L23 -5 L10 6 L14 22 L0 13 L-14 22 L-10 6 L-23 -5 L-6 -6Z" fill="#ffb347" stroke="#e07b1a" stroke-width="3" stroke-linejoin="round"/>
-      </g>
-      <circle cx="174" cy="64" r="18" fill="#e8f1ff" stroke="#2d6cdf" stroke-width="3.5"/>
-      <text x="174" y="71" text-anchor="middle" font-size="18" font-weight="bold" fill="#1d4fa8">EN</text>
-    </svg>`
-  },
-  {
-    id: "lantern_rapunzel_en",
-    href: "lantern_rapunzel_en.html",
-    lang: "en",
-    isNew: false,
-    title: "Rapunzel's Floating Lanterns",
-    skill: "Memory & Sequence (EN)",
-    description: "เวอร์ชันภาษาอังกฤษของเกมโคมลอยของราพันเซล ฝึกจำลำดับแสงสีและเสียงดนตรีพร้อมคำบรรยายภาษาอังกฤษ",
-    speech: "Rapunzel's Floating Lanterns. Watch the glowing lanterns and tap them in the same order in English!",
-    speechLang: "en-US",
-    bg: "linear-gradient(150deg, #232060, #5440a3 60%, #9664d0)",
-    svg: `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="188" cy="28" r="16" fill="#fff6d6"/>
-      <g transform="translate(52 72)">
-        <ellipse cx="0" cy="0" rx="26" ry="30" fill="#ff8fb8" opacity=".35"/>
-        <rect x="-11" y="-26" width="22" height="5" rx="2" fill="#8b5a2b"/>
-        <path d="M-12 -21 Q-22 0 -11 22 H11 Q22 0 12 -21Z" fill="#ff8fb8" stroke="#d4507f" stroke-width="2.5"/>
-      </g>
-      <g transform="translate(110 56)">
-        <ellipse cx="0" cy="0" rx="30" ry="34" fill="#ffd04d" opacity=".45"/>
-        <rect x="-12" y="-28" width="24" height="5" rx="2" fill="#8b5a2b"/>
-        <path d="M-13 -23 Q-24 0 -12 24 H12 Q24 0 13 -23Z" fill="#ffd04d" stroke="#d39a12" stroke-width="2.5"/>
-        <circle r="6" fill="#b06f00"/>
-      </g>
-      <g transform="translate(168 74)">
-        <rect x="-22" y="-22" width="44" height="44" rx="12" fill="#e8f1ff" stroke="#2d6cdf" stroke-width="3"/>
-        <text x="0" y="7" text-anchor="middle" font-size="20" font-weight="bold" fill="#1d4fa8">EN</text>
-      </g>
-    </svg>`
-  },
-  {
-    id: "find_difference_en",
-    href: "find_difference1.1_en.html",
-    lang: "en",
-    isNew: false,
-    title: "Princess Spot the Difference",
-    skill: "Observation (EN)",
-    description: "เวอร์ชันภาษาอังกฤษของเกมเจ้าหญิงนักสังเกต เปรียบเทียบภาพปราสาททั้งสองฝั่งและฟังเสียงชมเชยภาษาอังกฤษ",
-    speech: "Princess Spot the Difference. Compare the two royal pictures and tap the differences in English!",
-    speechLang: "en-US",
-    bg: "linear-gradient(150deg, #ffe8f3, #e6e2ff 60%, #d8f0ff)",
-    svg: `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="20" y="22" width="76" height="92" rx="12" fill="#fff" stroke="#2d6cdf" stroke-width="3.5"/>
-      <rect x="116" y="22" width="76" height="92" rx="12" fill="#fff" stroke="#2d6cdf" stroke-width="3.5"/>
-      <circle cx="42" cy="44" r="9" fill="#ffd24c"/>
-      <path d="M36 92 L58 54 L80 92Z" fill="#e56ca5"/>
-      <path d="M138 34 L141 41 L149 42 L143 47 L145 55 L138 50 L131 55 L133 47 L127 42 L135 41Z" fill="#ffd24c"/>
-      <path d="M132 92 L154 54 L176 92Z" fill="#7c56cf"/>
-      <circle cx="156" cy="76" r="22" fill="#e8f1ffbb" stroke="#ff9800" stroke-width="5"/>
-      <text x="156" y="83" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d4fa8">EN</text>
-      <path d="M172 92 L192 112" stroke="#ff9800" stroke-width="7" stroke-linecap="round"/>
-    </svg>`
-  },
-  {
-    id: "match_en",
-    href: "match_en.html",
-    lang: "en",
-    isNew: false,
-    title: "Princess Castle Detectives",
-    skill: "Matching & Shadows (EN)",
-    description: "เวอร์ชันภาษาอังกฤษของเกมปราสาทนักสืบเจ้าหญิง ฝึกฟังคำศัพท์ภาษาอังกฤษควบคู่กับการสังเกตเงาและจับคู่ภาพ",
-    speech: "Princess Castle Detectives. Match the royal items and shadows in English!",
-    speechLang: "en-US",
-    bg: "linear-gradient(150deg, #e2f0ff, #f1e4ff 60%, #ffe3f1)",
-    svg: `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="26" y="24" width="74" height="92" rx="14" fill="#fff" stroke="#2d6cdf" stroke-width="3.5"/>
-      <path d="M42 82 L48 50 L63 65 L78 50 L84 82Z" fill="#f6c445" stroke="#c98a14" stroke-width="3" stroke-linejoin="round"/>
-      <rect x="120" y="24" width="74" height="92" rx="14" fill="#e8f1ff" stroke="#2d6cdf" stroke-width="3.5"/>
-      <text x="157" y="78" text-anchor="middle" font-size="26" font-weight="bold" fill="#1d4fa8">EN</text>
-    </svg>`
-  },
-  {
-    id: "math1_en",
-    href: "math1_en.html",
-    lang: "en",
-    isNew: false,
-    title: "Princess Make 10",
-    skill: "Math & Number Bonds (EN)",
-    description: "เวอร์ชันภาษาอังกฤษของเกมรวมเลขให้ได้ 10 ฝึกนับเลขภาษาอังกฤษ One to Ten และจับคู่ตัวเลขที่รวมกันได้ 10",
-    speech: "Princess Make Ten. Find the number friends that make ten in English!",
-    speechLang: "en-US",
-    bg: "linear-gradient(150deg, #dff6ff, #ece2ff 60%, #ffe8f4)",
-    svg: `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <circle cx="56" cy="70" r="27" fill="#fff" stroke="#2d6cdf" stroke-width="4"/>
-      <text x="56" y="80" text-anchor="middle" font-size="28" font-weight="bold" fill="#2d6cdf">7</text>
-      <text x="96" y="78" text-anchor="middle" font-size="25" font-weight="bold" fill="#dc4087">+</text>
-      <circle cx="136" cy="70" r="27" fill="#fff" stroke="#dc4087" stroke-width="4"/>
-      <text x="136" y="80" text-anchor="middle" font-size="28" font-weight="bold" fill="#dc4087">3</text>
-      <rect x="170" y="48" width="38" height="44" rx="12" fill="#f6c445" stroke="#c58b12" stroke-width="3"/>
-      <text x="189" y="77" text-anchor="middle" font-size="21" font-weight="bold" fill="#4a2d00">10</text>
-    </svg>`
-  },
-  {
-    id: "maze_en",
-    href: "maze_en.html",
-    lang: "en",
-    isNew: false,
-    title: "Princess Maze — Royal Labyrinth",
-    skill: "Spatial & Planning (EN)",
-    description: "เวอร์ชันภาษาอังกฤษของเกมเขาวงกตเจ้าหญิง พาเจ้าหญิงเดินหาทางออกในเขาวงกตพร้อมเสียงพากย์ภาษาอังกฤษ",
-    speech: "Princess Maze Royal Labyrinth. Guide the princess through the magical maze to the castle in English!",
-    speechLang: "en-US",
-    bg: "linear-gradient(150deg, #e0f5ec, #e3e2ff 65%, #ffe3f2)",
-    svg: `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect x="36" y="18" width="148" height="104" rx="14" fill="#fff" stroke="#2d6cdf" stroke-width="4"/>
-      <path d="M36 52 H130 M86 52 V88 M86 88 H152 M152 44 V88" stroke="#2d6cdf" stroke-width="5" stroke-linecap="round"/>
-      <path d="M54 34 H158 V70 H110 V104 H166" fill="none" stroke="#f4be3b" stroke-width="5" stroke-dasharray="6 5" stroke-linecap="round"/>
-      <circle cx="54" cy="34" r="9" fill="#e84e98"/>
-      <rect x="148" y="86" width="30" height="28" rx="7" fill="#e8f1ff" stroke="#2d6cdf" stroke-width="2.5"/>
-      <text x="163" y="105" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4fa8">EN</text>
-    </svg>`
   }
 ];
 
 let audioContext = null;
 let thaiVoice = null;
-let englishVoice = null;
-let currentFilter = "all";
 
 function loadVoices() {
   if (!("speechSynthesis" in window)) {
@@ -1055,9 +876,7 @@ function loadVoices() {
   }
   const voices = window.speechSynthesis.getVoices();
   const th = voices.filter(v => /^th(?:[-_]|$)/i.test(v.lang));
-  const en = voices.filter(v => /^en(?:[-_]|$)/i.test(v.lang));
   thaiVoice = th.find(v => v.localService) || th[0] || null;
-  englishVoice = en.find(v => v.localService) || en[0] || null;
   $("soundNote").textContent = thaiVoice
     ? "กดปุ่ม 🔊 บนการ์ดเพื่อฟังคำอธิบายเกมด้วยเสียงพูดภาษาไทย"
     : "สามารถกดปุ่ม 🔊 บนการ์ดเพื่อฟังชื่อเกมได้";
@@ -1098,13 +917,12 @@ function stopSpeech() {
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
 }
 
-function say(text, lang = "th-TH") {
+function say(text) {
   if (!$("soundToggle").checked || !("speechSynthesis" in window)) return;
   stopSpeech();
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = lang;
-  if (lang.startsWith("en") && englishVoice) utterance.voice = englishVoice;
-  else if (thaiVoice) utterance.voice = thaiVoice;
+  utterance.lang = "th-TH";
+  if (thaiVoice) utterance.voice = thaiVoice;
   utterance.rate = 0.92;
   utterance.pitch = 1.15;
   try {
@@ -1117,16 +935,15 @@ function say(text, lang = "th-TH") {
 function renderCards() {
   const grid = $("gameGrid");
   grid.replaceChildren();
-  const list = GAMES.filter(g => currentFilter === "all" || g.lang === currentFilter);
 
-  list.forEach(game => {
+  GAMES.forEach(game => {
     const article = document.createElement("article");
     article.className = "card";
 
     const badges = [
       `<span class="badge-skill">${game.skill}</span>`,
       game.isNew ? `<span class="badge-new">✨ เกมใหม่</span>` : "",
-      game.lang === "en" ? `<span class="badge-lang">EN</span>` : `<span class="badge-lang">TH</span>`
+      `<span class="badge-lang">TH</span>`
     ].filter(Boolean).join("");
 
     article.innerHTML = `
@@ -1149,7 +966,7 @@ function renderCards() {
     article.querySelector(".speak-btn").addEventListener("click", () => {
       unlockAudio();
       chime();
-      say(game.speech, game.speechLang || "th-TH");
+      say(game.speech);
     });
 
     grid.appendChild(article);
@@ -1170,15 +987,7 @@ $("soundToggle").addEventListener("change", () => {
   }
 });
 
-document.querySelectorAll(".filter-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    currentFilter = btn.dataset.filter;
-    document.querySelectorAll(".filter-btn").forEach(b => {
-      b.setAttribute("aria-pressed", String(b === btn));
-    });
-    renderCards();
-  });
-});
+$("langSwitchBtn").addEventListener("click", stopSpeech);
 
 window.addEventListener("pagehide", stopSpeech);
 

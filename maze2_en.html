@@ -89,7 +89,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:'Mali','Trebuchet MS'
 </svg>
 
 <div class="hud">
-  <div class="panel"><a class="btn small home-btn" href="index.html" aria-label="Back to Games" title="Back to Games">🏠 Home</a><div id="hearts"></div><span id="slowBadge">🐢 Moving slowly! Grab a heart</span></div>
+  <div class="panel"><a class="btn small home-btn" href="index_en.html" aria-label="Back to Games" title="Back to Games">🏠 Home</a><div id="hearts"></div><span id="slowBadge">🐢 Moving slowly! Grab a heart</span></div>
   <div class="panel" id="levelInfo">Level 1</div>
   <div class="panel">
     <div id="slots"></div>
@@ -124,7 +124,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:'Mali','Trebuchet MS'
     </div>
     <div class="modal-actions">
       <button class="btn gold big" id="startBtn">▶ Start Game</button>
-      <a class="btn back-btn" href="index.html">← Back to Games</a>
+      <a class="btn back-btn" href="index_en.html">← Back to Games</a>
     </div>
   </div>
 </div>
@@ -151,7 +151,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:'Mali','Trebuchet MS'
     <div id="winSyms"></div>
     <div class="modal-actions">
       <button class="btn gold big" id="nextBtn">▶ Next Level</button>
-      <a class="btn back-btn" href="index.html">← Back to Games</a>
+      <a class="btn back-btn" href="index_en.html">← Back to Games</a>
     </div>
   </div>
 </div>
@@ -771,7 +771,7 @@ $('bSfx').onclick=e=>{sfxOn=!sfxOn;e.currentTarget.classList.toggle('off',!sfxOn
 $('bMusic').onclick=e=>{musicOn=!musicOn;e.currentTarget.classList.toggle('off',!musicOn);SFX.click();};
 $('bVoice').onclick=e=>{voiceOn=!voiceOn;e.currentTarget.classList.toggle('off',!voiceOn);if(!voiceOn&&'speechSynthesis' in window)speechSynthesis.cancel();SFX.click();};
 const stopSpeech=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();};
-document.querySelectorAll('a[href="index.html"]').forEach(a=>a.addEventListener('click',stopSpeech));
+document.querySelectorAll('a[href="index_en.html"]').forEach(a=>a.addEventListener('click',stopSpeech));
 addEventListener('pagehide',stopSpeech);
 
 /* ================= Start Loop ================= */

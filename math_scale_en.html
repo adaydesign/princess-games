@@ -975,7 +975,7 @@
     </section>
 
     <nav class="toolbar" aria-label="Game controls">
-      <a class="btn" href="index.html">← Back to Games</a>
+      <a class="btn" href="index_en.html">← Back to Games</a>
       <button id="soundButton" class="btn" type="button" aria-pressed="true">
         Sound: On
       </button>
@@ -1126,7 +1126,7 @@
     <button id="startButton" class="btn primary" type="button" autofocus>
       Start Playing
     </button>
-    <a class="btn" href="index.html" style="width:100%; margin-top:10px;">← Back to Games</a>
+    <a class="btn" href="index_en.html" style="width:100%; margin-top:10px;">← Back to Games</a>
 
     <p class="voice-note">
       Press Start Playing to enable the game's sounds.
@@ -1154,7 +1154,7 @@
     <button id="playAgainButton" class="btn primary" type="button" autofocus>
       Play Again
     </button>
-    <a class="btn" href="index.html" style="width:100%; margin-top:10px;">← Back to Games</a>
+    <a class="btn" href="index_en.html" style="width:100%; margin-top:10px;">← Back to Games</a>
   </dialog>
 
   <script>
@@ -2198,7 +2198,7 @@
         if (document.hidden) cancelSpeech();
       });
       window.addEventListener("pagehide", cancelSpeech);
-      document.querySelectorAll('a[href="index.html"]').forEach(link => {
+      document.querySelectorAll('a[href="index_en.html"]').forEach(link => {
         link.addEventListener("click", cancelSpeech);
       });
 
