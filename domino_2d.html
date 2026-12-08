@@ -1,0 +1,2277 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ช่วยเจ้าหญิงข้ามฝั่ง - เกมต่อสะพานโดมิโนหรรษา</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Prompt:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <style>
+    :root {
+      --bg-page: #fdf4ff;
+      --surface: #ffffff;
+      --surface-soft: #fff8fc;
+      --border: #f2d4e8;
+      --ink: #3b1d4a;
+      --muted: #7a598a;
+      --brand: #ec4899;
+      --brand-dark: #db2777;
+      --accent: #8b5cf6;
+      --gold: #f59e0b;
+      --gold-light: #fef3c7;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-card: 0 10px 28px rgba(88, 28, 135, 0.10), 0 2px 6px rgba(88, 28, 135, 0.06);
+      --shadow-domino: 0 6px 0 #d9c3df, 0 10px 18px rgba(59, 29, 74, 0.14);
+      --font: "Mali", "Prompt", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--ink);
+      background: radial-gradient(circle at 15% 10%, #fce7f3 0%, #f3e8ff 48%, #e0f2fe 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 16px 24px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Header */
+    .top-bar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .crown-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 3px 8px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+
+    .game-title {
+      margin: 0;
+      font-size: clamp(17px, 2.2vw, 22px);
+      font-weight: 700;
+      color: #6b21a8;
+      line-height: 1.2;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stage-pill {
+      background: linear-gradient(135deg, #fdf2f8, #f3e8ff);
+      border: 2px solid #e9d5ff;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-weight: 700;
+      font-size: 15px;
+      color: #6b21a8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .stage-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #e2d4f0;
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    .stage-dot.done {
+      background: #10b981;
+    }
+
+    .stage-dot.current {
+      background: #ec4899;
+      transform: scale(1.3);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.25);
+    }
+
+    .btn-icon {
+      font: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      border: 2px solid #e9d5ff;
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    }
+
+    .btn-icon:hover {
+      background: #faf5ff;
+      border-color: #c084fc;
+      transform: translateY(-1px);
+    }
+
+    .btn-icon:active {
+      transform: translateY(1px);
+    }
+
+    .btn-icon:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-home {
+      text-decoration: none;
+    }
+
+    /* 2D Scenic Stage Viewport */
+    .scene-card {
+      position: relative;
+      width: 100%;
+      height: clamp(290px, 42vw, 395px);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 4px solid #ffffff;
+      box-shadow: var(--shadow-card);
+      background: #bae6fd;
+    }
+
+    .scene-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Scene Info Banner inside top-left of viewport */
+    .scene-tag {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      z-index: 8;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #4c1d95;
+    }
+
+    .princess-name-tag {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 8;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid #fbcfe8;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.14);
+      font-size: 14px;
+      font-weight: 700;
+      color: #be185d;
+    }
+
+    /* Princess Actor */
+    .princess-actor {
+      position: absolute;
+      bottom: 33%;
+      left: 5.5%;
+      width: clamp(66px, 8.2vw, 94px);
+      height: clamp(92px, 11.4vw, 132px);
+      transform: translateX(-50%);
+      z-index: 7;
+      transition: left 0.42s linear, bottom 0.3s ease;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 8px rgba(30, 15, 50, 0.22));
+    }
+
+    .princess-actor svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .princess-actor.idle svg {
+      animation: princessIdle 2.4s ease-in-out infinite;
+    }
+
+    .princess-actor.walking svg {
+      animation: princessWalk 0.36s ease-in-out infinite alternate;
+    }
+
+    .princess-actor.celebrating svg {
+      animation: princessJump 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes princessIdle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes princessWalk {
+      0% { transform: translateY(0px) rotate(-3deg); }
+      100% { transform: translateY(-9px) rotate(3deg); }
+    }
+
+    @keyframes princessJump {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-14px) scale(1.05); }
+    }
+
+    /* Speech Bubble over Princess */
+    .princess-bubble {
+      position: absolute;
+      bottom: 102%;
+      left: 50%;
+      transform: translateX(-35%);
+      background: #ffffff;
+      border: 2px solid #f9a8d4;
+      color: #9d174d;
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+    }
+
+    .princess-bubble.show {
+      opacity: 1;
+      transform: translateX(-35%) translateY(-4px);
+    }
+
+    /* Bridge Span Container */
+    .bridge-layer {
+      position: absolute;
+      left: 2%;
+      right: 2%;
+      bottom: 13%;
+      height: 23%;
+      min-height: 62px;
+      max-height: 86px;
+      z-index: 6;
+      display: grid;
+      grid-template-columns: 0.62fr repeat(6, 1fr) 0.62fr;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cliff-post {
+      height: 100%;
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border: 3px solid #d97706;
+      border-radius: 14px;
+      box-shadow: 0 5px 0 #b45309, 0 8px 12px rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      position: relative;
+    }
+
+    .cliff-post.active-target {
+      border-color: #ec4899;
+      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.38), 0 5px 0 #be185d;
+      animation: targetPulse 1.3s ease-in-out infinite;
+    }
+
+    .cliff-post-label {
+      position: absolute;
+      top: -19px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #78350f;
+      color: #fef3c7;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .bridge-slot {
+      height: 100%;
+      border-radius: 12px;
+      border: 2.5px dashed rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.25s, border-color 0.25s, background 0.25s;
+    }
+
+    .bridge-slot.next-slot {
+      border-color: #fde047;
+      border-style: solid;
+      background: rgba(254, 249, 195, 0.36);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.55);
+    }
+
+    .slot-number-hint {
+      font-size: 15px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .bridge-domino {
+      width: 100%;
+      height: 100%;
+      background: #fffdf9;
+      border: 3px solid #eab308;
+      border-radius: 12px;
+      box-shadow: 0 5px 0 #ca8a04, 0 6px 12px rgba(0, 0, 0, 0.2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      animation: popInBridge 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .bridge-domino.bridge-complete-glow {
+      border-color: #10b981;
+      box-shadow: 0 5px 0 #059669, 0 0 18px rgba(16, 185, 129, 0.65);
+    }
+
+    .bridge-domino .domino-half {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .bridge-domino .domino-half:first-child {
+      border-right: 2px solid #f3e8ff;
+    }
+
+    .bridge-domino .domino-half.active-target {
+      background: #fdf2f8;
+      box-shadow: inset 0 0 0 3px #ec4899;
+      animation: targetPulse 1.3s ease-in-out infinite;
+    }
+
+    @keyframes popInBridge {
+      0% { transform: scale(0.4) translateY(24px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes targetPulse {
+      0%, 100% { filter: brightness(1); transform: scale(1); }
+      50% { filter: brightness(1.06); transform: scale(1.03); }
+    }
+
+    /* Domino Tray Section */
+    .tray-panel {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .prompt-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(90deg, #fdf2f8, #f5f3ff, #fdf2f8);
+      border: 2px solid #f5d0fe;
+      border-radius: 18px;
+      padding: 8px 16px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .prompt-text {
+      font-size: clamp(15px, 2vw, 18px);
+      font-weight: 700;
+      color: #581c87;
+      margin: 0;
+    }
+
+    .target-preview-box {
+      width: 52px;
+      height: 52px;
+      background: #ffffff;
+      border: 3px solid #ec4899;
+      border-radius: 14px;
+      box-shadow: 0 3px 8px rgba(236, 72, 153, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .domino-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tray-slot {
+      min-height: 82px;
+      border-radius: 18px;
+      background: #f8f0fc;
+      border: 2px dashed #e9d5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .domino-btn {
+      width: 100%;
+      height: 84px;
+      padding: 0;
+      font: inherit;
+      background: linear-gradient(180deg, #ffffff 0%, #fffaf5 100%);
+      border: 3px solid #d8b4fe;
+      border-radius: 18px;
+      box-shadow: var(--shadow-domino);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      position: relative;
+      overflow: visible;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.16s, box-shadow 0.16s;
+    }
+
+    .domino-btn:hover {
+      transform: translateY(-4px);
+      border-color: #ec4899;
+      box-shadow: 0 9px 0 #f472b6, 0 14px 22px rgba(236, 72, 153, 0.20);
+    }
+
+    .domino-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 #d8b4fe;
+    }
+
+    .domino-btn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .domino-btn .domino-half {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+      height: 100%;
+    }
+
+    .domino-btn .domino-half:first-child {
+      border-right: 3px solid #ede9fe;
+      background: rgba(253, 242, 248, 0.42);
+      border-radius: 15px 0 0 15px;
+    }
+
+    .domino-btn .domino-half:last-child {
+      border-radius: 0 15px 15px 0;
+    }
+
+    .domino-center-pin {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e9d5ff;
+      border: 2px solid #ffffff;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .domino-face-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 66px;
+      max-height: 66px;
+      display: block;
+    }
+
+    /* Wrong Feedback Symbol & Shake */
+    .domino-btn.wrong-shake {
+      animation: wrongShake 0.46s ease-in-out;
+      border-color: var(--danger);
+      box-shadow: 0 6px 0 #fca5a5, 0 0 0 4px rgba(239, 68, 68, 0.25);
+    }
+
+    .wrong-badge {
+      position: absolute;
+      top: -14px;
+      right: -10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ef4444;
+      border: 3px solid #ffffff;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(239, 68, 68, 0.45);
+      z-index: 10;
+      animation: badgePop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-9px) rotate(-2deg); }
+      40% { transform: translateX(9px) rotate(2deg); }
+      60% { transform: translateX(-7px) rotate(-1deg); }
+      80% { transform: translateX(7px) rotate(1deg); }
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+
+    .placed-check {
+      color: #c084fc;
+      font-size: 20px;
+      opacity: 0.55;
+    }
+
+    /* Modals (Start, Stage Clear, All 10 Complete) */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(46, 16, 101, 0.52);
+      backdrop-filter: blur(5px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%);
+      border: 4px solid #f9a8d4;
+      border-radius: 28px;
+      padding: 26px 24px;
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(46, 16, 101, 0.32);
+      animation: popInBridge 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-title {
+      margin: 8px 0 6px;
+      font-size: clamp(22px, 3.2vw, 28px);
+      font-weight: 800;
+      color: #831843;
+    }
+
+    .modal-desc {
+      margin: 0 0 18px;
+      font-size: 16px;
+      color: #6b21a8;
+      line-height: 1.55;
+    }
+
+    .howto-examples {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0 22px;
+      background: #fdf2f8;
+      border: 2px solid #fbcfe8;
+      border-radius: 18px;
+      padding: 12px;
+    }
+
+    .howto-item {
+      width: 58px;
+      height: 58px;
+      background: #ffffff;
+      border: 2px solid #f472b6;
+      border-radius: 14px;
+      padding: 4px;
+    }
+
+    .howto-eq {
+      font-size: 22px;
+      font-weight: 800;
+      color: #db2777;
+    }
+
+    .btn-primary-big {
+      font: inherit;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(180deg, #f472b6 0%, #db2777 100%);
+      border: none;
+      border-radius: 999px;
+      padding: 14px 36px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #9d174d, 0 12px 22px rgba(219, 39, 119, 0.35);
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .btn-primary-big:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary-big:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #9d174d;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-secondary-link {
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #6b21a8;
+      background: #faf5ff;
+      border: 2px solid #e9d5ff;
+      border-radius: 999px;
+      padding: 10px 24px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    }
+
+    .btn-secondary-link:hover {
+      background: #f3e8ff;
+      border-color: #c084fc;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary-link:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .modal-princess-showcase {
+      width: 104px;
+      height: 136px;
+      margin: 0 auto 6px;
+    }
+
+    .finale-parade {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px 0 18px;
+    }
+
+    .finale-mini-princess {
+      width: 44px;
+      height: 60px;
+    }
+
+    @media (max-width: 760px) {
+      .domino-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .domino-btn {
+        height: 76px;
+      }
+      .tray-slot {
+        min-height: 76px;
+      }
+      .bridge-layer {
+        gap: 2px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 8px 8px 18px;
+      }
+      .scene-card {
+        height: 255px;
+      }
+      .scene-tag, .princess-name-tag {
+        font-size: 12px;
+        padding: 4px 10px;
+      }
+      .cliff-post-label {
+        display: none;
+      }
+      .stage-dots {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="crown-badge" aria-hidden="true">👑</div>
+        <h1 class="game-title">ช่วยเจ้าหญิงข้ามฝั่ง: สะพานโดมิโน</h1>
+      </div>
+      <div class="header-controls">
+        <a href="index.html" class="btn-icon btn-home" aria-label="กลับหน้ารวมเกม">🏠 หน้าหลัก</a>
+        <div class="stage-pill" aria-live="polite">
+          <span id="stage-counter-text">ฉากที่ 1 / 10</span>
+          <span class="stage-dots" id="stage-dots"></span>
+        </div>
+        <button type="button" class="btn-icon" id="sound-toggle-btn" aria-pressed="true">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">เสียง: เปิด</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2D World & Bridge Scene -->
+    <main>
+      <section class="scene-card" aria-label="ฉากสะพานเจ้าหญิง">
+        <div id="scene-bg-container" class="scene-bg-svg"></div>
+        <canvas id="fx-canvas"></canvas>
+
+        <div class="scene-tag" id="scene-weather-label">☀️ ฉากที่ 1: ทุ่งดอกไม้แสงแดดอุ่น</div>
+        <div class="princess-name-tag" id="princess-label">👸 เจ้าหญิงซินเดอเรลล่า</div>
+
+        <!-- Princess Character -->
+        <div class="princess-actor idle" id="princess-actor">
+          <div class="princess-bubble" id="princess-bubble">ช่วยต่อสะพานนะจ๊ะ!</div>
+          <div id="princess-svg-mount"></div>
+        </div>
+
+        <!-- Domino Bridge (Start Post + 6 Slots + End Post) -->
+        <div class="bridge-layer" id="bridge-layer"></div>
+      </section>
+    </main>
+
+    <!-- 8-Domino Selection Tray -->
+    <section class="tray-panel" aria-label="ถาดเลือกโดมิโน">
+      <div class="prompt-bar">
+        <p class="prompt-text" id="prompt-text">คลิกเลือกโดมิโนที่ด้านซ้ายมีจำนวนเท่ากับรูปนี้จ้ะ 👉</p>
+        <div class="target-preview-box" id="target-preview-box" aria-hidden="true"></div>
+      </div>
+      <div class="domino-grid" id="domino-grid"></div>
+    </section>
+  </div>
+
+  <!-- Start Screen Modal -->
+  <div class="overlay-backdrop" id="start-modal" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="modal-card">
+      <div style="font-size: 44px; line-height: 1;">🏰✨👑</div>
+      <h2 class="modal-title" id="start-title">ช่วยเจ้าหญิงข้ามฝั่งกันเถอะ!</h2>
+      <p class="modal-desc">
+        คลิกเลือกโดมิโน <strong>6 ตัว</strong> จาก <strong>8 ตัว</strong> มาต่อสะพานให้จำนวนตรงกัน<br>
+        นับตัวเลข รูปสัญลักษณ์ และส่วนของวงกลมให้เข้าคู่กันนะจ๊ะ!
+      </p>
+      <div class="howto-examples" aria-hidden="true">
+        <div class="howto-item" id="demo-face-1"></div>
+        <span class="howto-eq">=</span>
+        <div class="howto-item" id="demo-face-2"></div>
+        <span class="howto-eq">=</span>
+        <div class="howto-item" id="demo-face-3"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary-big" id="start-game-btn">▶ เริ่มเล่นเกมเลย!</button>
+        <a href="index.html" class="btn-secondary-link" aria-label="กลับหน้ารวมเกม">← กลับหน้ารวมเกม</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage Clear Modal -->
+  <div class="overlay-backdrop hidden" id="win-modal" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-card">
+      <div class="modal-princess-showcase" id="win-princess-mount"></div>
+      <h2 class="modal-title" id="win-title">เก่งมากๆ เลยจ้ะ! 🎉</h2>
+      <p class="modal-desc" id="win-desc">ต่อสะพานครบ 6 ตัว ช่วยเจ้าหญิงข้ามฝั่งสำเร็จแล้ว!</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary-big" id="next-stage-btn">ไปฉากต่อไป ➡️</button>
+        <a href="index.html" class="btn-secondary-link" aria-label="กลับหน้ารวมเกม">← กลับหน้ารวมเกม</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- All 10 Stages Grand Finale Modal -->
+  <div class="overlay-backdrop hidden" id="finale-modal" role="dialog" aria-modal="true" aria-labelledby="finale-title">
+    <div class="modal-card">
+      <div style="font-size: 42px; line-height: 1;">🌈👑🎆</div>
+      <h2 class="modal-title" id="finale-title">สุดยอด! ชนะครบทั้ง 10 ฉากแล้ว!</h2>
+      <p class="modal-desc">หนูช่วยเจ้าหญิงทุกพระองค์ต่อสะพานโดมิโนข้ามฝั่งได้สำเร็จครบทุกด่านเลยจ้ะ!</p>
+      <div class="finale-parade" id="finale-parade"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary-big" id="replay-game-btn">🔄 เล่นใหม่อีกครั้ง</button>
+        <a href="index.html" class="btn-secondary-link" aria-label="กลับหน้ารวมเกม">← กลับหน้ารวมเกม</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================================
+         1. DISNEY PRINCESS DATA & 2D SVG ARTWORK (10 PRINCESSES)
+         ========================================================= */
+      const PRINCESSES = [
+        {
+          id: 'snowwhite',
+          name: 'เจ้าหญิงสโนว์ไวท์',
+          dressTop: '#1d4ed8',
+          dressSkirt: '#facc15',
+          accent: '#ef4444',
+          hair: '#1e1b2e',
+          skin: '#ffe4d6',
+          hairStyle: 'bob_bow'
+        },
+        {
+          id: 'cinderella',
+          name: 'เจ้าหญิงซินเดอเรลล่า',
+          dressTop: '#38bdf8',
+          dressSkirt: '#7dd3fc',
+          accent: '#e0f2fe',
+          hair: '#fde047',
+          skin: '#ffe4d6',
+          hairStyle: 'bun_tiara'
+        },
+        {
+          id: 'aurora',
+          name: 'เจ้าหญิงออโรร่า',
+          dressTop: '#db2777',
+          dressSkirt: '#f472b6',
+          accent: '#fbbf24',
+          hair: '#facc15',
+          skin: '#ffe4d6',
+          hairStyle: 'long_crown'
+        },
+        {
+          id: 'ariel',
+          name: 'เจ้าหญิงแอเรียล',
+          dressTop: '#14b8a6',
+          dressSkirt: '#5eead4',
+          accent: '#a855f7',
+          hair: '#dc2626',
+          skin: '#ffe4d6',
+          hairStyle: 'wavy_starfish'
+        },
+        {
+          id: 'belle',
+          name: 'เจ้าหญิงเบลล์',
+          dressTop: '#eab308',
+          dressSkirt: '#fde047',
+          accent: '#e11d48',
+          hair: '#5c3a21',
+          skin: '#ffe4d6',
+          hairStyle: 'halfup_rose'
+        },
+        {
+          id: 'jasmine',
+          name: 'เจ้าหญิงจัสมิน',
+          dressTop: '#06b6d4',
+          dressSkirt: '#22d3ee',
+          accent: '#fbbf24',
+          hair: '#171717',
+          skin: '#f3c6a5',
+          hairStyle: 'ponytail_gem'
+        },
+        {
+          id: 'rapunzel',
+          name: 'เจ้าหญิงราพันเซล',
+          dressTop: '#9333ea',
+          dressSkirt: '#c084fc',
+          accent: '#f472b6',
+          hair: '#fde047',
+          skin: '#ffe4d6',
+          hairStyle: 'braid_flowers'
+        },
+        {
+          id: 'elsa',
+          name: 'ราชินีเอลซ่า',
+          dressTop: '#0284c7',
+          dressSkirt: '#38bdf8',
+          accent: '#bae6fd',
+          hair: '#fef9c3',
+          skin: '#ffe8dc',
+          hairStyle: 'ice_braid'
+        },
+        {
+          id: 'anna',
+          name: 'เจ้าหญิงอันนา',
+          dressTop: '#1e3a8a',
+          dressSkirt: '#0d9488',
+          accent: '#be185d',
+          hair: '#9a3412',
+          skin: '#ffe4d6',
+          hairStyle: 'twin_braids'
+        },
+        {
+          id: 'moana',
+          name: 'เจ้าหญิงโมอาน่า',
+          dressTop: '#ea580c',
+          dressSkirt: '#fef3c7',
+          accent: '#ec4899',
+          hair: '#1c1917',
+          skin: '#e2a77f',
+          hairStyle: 'curls_hibiscus'
+        }
+      ];
+
+      function renderPrincessSVG(p) {
+        let hairBack = '';
+        let hairFront = '';
+        let headAccessory = '';
+        let capeExtra = '';
+
+        switch (p.hairStyle) {
+          case 'bob_bow':
+            hairBack = `<circle cx="50" cy="34" r="21" fill="${p.hair}"/>`;
+            hairFront = `<path d="M31 28 Q50 16 69 28 Q67 20 50 18 Q33 20 31 28 Z" fill="${p.hair}"/>`;
+            headAccessory = `
+              <path d="M33 24 Q50 14 67 24" fill="none" stroke="#ef4444" stroke-width="3.5"/>
+              <ellipse cx="44" cy="15" rx="7" ry="4.5" fill="#ef4444" transform="rotate(-15 44 15)"/>
+              <ellipse cx="56" cy="15" rx="7" ry="4.5" fill="#ef4444" transform="rotate(15 56 15)"/>
+              <circle cx="50" cy="16" r="3.2" fill="#b91c1c"/>`;
+            break;
+          case 'bun_tiara':
+            hairBack = `<circle cx="50" cy="15" r="11" fill="${p.hair}"/><circle cx="50" cy="33" r="19" fill="${p.hair}"/>`;
+            headAccessory = `
+              <path d="M39 20 Q50 11 61 20 L59 23 Q50 16 41 23 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+              <circle cx="50" cy="16" r="2.3" fill="#38bdf8"/>`;
+            break;
+          case 'long_crown':
+            hairBack = `<path d="M28 30 Q22 58 30 78 L70 78 Q78 58 72 30 Z" fill="${p.hair}"/><circle cx="50" cy="32" r="19" fill="${p.hair}"/>`;
+            headAccessory = `<polygon points="39,20 43,10 50,16 57,10 61,20" fill="#fbbf24" stroke="#b45309" stroke-width="1.3"/>`;
+            break;
+          case 'wavy_starfish':
+            hairBack = `<path d="M27 28 Q18 55 28 80 Q50 86 72 80 Q82 55 73 28 Z" fill="${p.hair}"/><circle cx="50" cy="32" r="20" fill="${p.hair}"/>`;
+            headAccessory = `<polygon points="65,20 67,25 72,25 68,28 70,33 65,30 60,33 62,28 58,25 63,25" fill="#c084fc" stroke="#7e22ce" stroke-width="1"/>`;
+            break;
+          case 'halfup_rose':
+            hairBack = `<circle cx="50" cy="15" r="9" fill="${p.hair}"/><path d="M29 32 Q24 58 32 76 L68 76 Q76 58 71 32 Z" fill="${p.hair}"/><circle cx="50" cy="33" r="19" fill="${p.hair}"/>`;
+            headAccessory = `<circle cx="58" cy="21" r="4.5" fill="#e11d48"/><circle cx="58" cy="21" r="2" fill="#fda4af"/>`;
+            break;
+          case 'ponytail_gem':
+            hairBack = `<path d="M56 36 Q78 44 74 68 Q68 82 60 72 Q64 55 54 44 Z" fill="${p.hair}"/><circle cx="50" cy="32" r="19" fill="${p.hair}"/>`;
+            headAccessory = `
+              <path d="M32 25 Q50 19 68 25" fill="none" stroke="#22d3ee" stroke-width="4"/>
+              <ellipse cx="50" cy="21" rx="4" ry="5.5" fill="#38bdf8" stroke="#fbbf24" stroke-width="1.5"/>`;
+            break;
+          case 'braid_flowers':
+            hairBack = `<path d="M55 36 Q80 54 72 96 Q65 104 60 92 Q66 64 52 46 Z" fill="${p.hair}"/><circle cx="50" cy="32" r="19" fill="${p.hair}"/>`;
+            headAccessory = `
+              <circle cx="65" cy="58" r="3.5" fill="#f472b6"/>
+              <circle cx="68" cy="72" r="3.5" fill="#c084fc"/>
+              <circle cx="65" cy="85" r="3.2" fill="#38bdf8"/>
+              <polygon points="40,19 45,11 50,16 55,11 60,19" fill="#fbbf24"/>`;
+            break;
+          case 'ice_braid':
+            capeExtra = `<path d="M34 58 L18 112 L82 112 L66 58 Z" fill="rgba(186, 230, 253, 0.58)"/>`;
+            hairBack = `<path d="M56 38 Q74 56 68 84 Q62 88 59 78 Q63 58 53 45 Z" fill="${p.hair}"/><circle cx="50" cy="32" r="19" fill="${p.hair}"/>`;
+            headAccessory = `<circle cx="63" cy="24" r="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>`;
+            break;
+          case 'twin_braids':
+            capeExtra = `<path d="M35 56 Q26 78 30 96 L70 96 Q74 78 65 56 Z" fill="#be185d"/>`;
+            hairBack = `
+              <path d="M34 40 Q27 62 31 80" fill="none" stroke="${p.hair}" stroke-width="6" stroke-linecap="round"/>
+              <path d="M66 40 Q73 62 69 80" fill="none" stroke="${p.hair}" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="50" cy="32" r="19" fill="${p.hair}"/>`;
+            break;
+          case 'curls_hibiscus':
+            hairBack = `<path d="M25 30 Q18 60 27 84 Q50 90 73 84 Q82 60 75 30 Z" fill="${p.hair}"/><circle cx="50" cy="32" r="20" fill="${p.hair}"/>`;
+            headAccessory = `
+              <circle cx="65" cy="23" r="6" fill="#ec4899"/>
+              <circle cx="65" cy="23" r="2.2" fill="#fef08a"/>`;
+            break;
+        }
+
+        return `
+          <svg viewBox="0 0 100 132" aria-hidden="true">
+            ${capeExtra}
+            ${hairBack}
+            <!-- Shoes -->
+            <ellipse cx="41" cy="123" rx="7" ry="4.5" fill="${p.accent}"/>
+            <ellipse cx="59" cy="123" rx="7" ry="4.5" fill="${p.accent}"/>
+            <!-- Royal Gown Skirt -->
+            <path d="M36 72 Q18 96 20 120 Q50 126 80 120 Q82 96 64 72 Z" fill="${p.dressSkirt}" stroke="#ffffff" stroke-width="2"/>
+            <path d="M36 72 Q50 84 64 72 Q70 86 50 90 Q30 86 36 72 Z" fill="${p.accent}" opacity="0.88"/>
+            <!-- Arms -->
+            <path d="M37 58 Q24 68 27 78" fill="none" stroke="${p.skin}" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M63 58 Q76 68 73 78" fill="none" stroke="${p.skin}" stroke-width="5.5" stroke-linecap="round"/>
+            <!-- Bodice -->
+            <path d="M37 54 L63 54 L60 74 L40 74 Z" fill="${p.dressTop}" stroke="#ffffff" stroke-width="1.6"/>
+            <circle cx="36" cy="57" r="6" fill="${p.dressTop}"/>
+            <circle cx="64" cy="57" r="6" fill="${p.dressTop}"/>
+            <!-- Neck & Head -->
+            <rect x="46" y="46" width="8" height="10" rx="3" fill="${p.skin}"/>
+            <circle cx="50" cy="35" r="16" fill="${p.skin}"/>
+            <!-- Bangs -->
+            <path d="M34 31 Q43 20 52 26 Q60 20 66 31 Q64 20 50 19 Q36 20 34 31 Z" fill="${p.hair}"/>
+            ${hairFront}
+            <!-- Cute Kindergarten Eyes & Smile -->
+            <ellipse cx="44" cy="36" rx="2.6" ry="3.2" fill="#291538"/>
+            <ellipse cx="56" cy="36" rx="2.6" ry="3.2" fill="#291538"/>
+            <circle cx="43.2" cy="34.8" r="1" fill="#ffffff"/>
+            <circle cx="55.2" cy="34.8" r="1" fill="#ffffff"/>
+            <ellipse cx="39.5" cy="40.5" rx="3.3" ry="1.8" fill="#fb7185" opacity="0.55"/>
+            <ellipse cx="60.5" cy="40.5" rx="3.3" ry="1.8" fill="#fb7185" opacity="0.55"/>
+            <path d="M45.5 42.5 Q50 46.8 54.5 42.5" fill="none" stroke="#be123c" stroke-width="2.1" stroke-linecap="round"/>
+            ${headAccessory}
+          </svg>
+        `;
+      }
+
+      /* =========================================================
+         2. 10 STAGES SCENERY & WEATHER ATMOSPHERE DEFINITIONS
+         ========================================================= */
+      const SCENES = [
+        {
+          title: 'ทุ่งดอกไม้แสงแดดอุ่น',
+          icon: '☀️',
+          fx: 'sunshine',
+          skyTop: '#7dd3fc',
+          skyBot: '#fef9c3',
+          hillBack: '#86efac',
+          hillFront: '#4ade80',
+          cliff: '#16a34a',
+          cliffSoil: '#92400e',
+          waterTop: '#38bdf8',
+          waterBot: '#0284c7',
+          castleColor: '#f472b6',
+          hasRainbow: false,
+          hasWaterfall: false,
+          hasSun: true
+        },
+        {
+          title: 'หุบเขาสายรุ้งเจ็ดสี',
+          icon: '🌈',
+          fx: 'rainbow',
+          skyTop: '#93c5fd',
+          skyBot: '#fbcfe8',
+          hillBack: '#a7f3d0',
+          hillFront: '#34d399',
+          cliff: '#10b981',
+          cliffSoil: '#78350f',
+          waterTop: '#60a5fa',
+          waterBot: '#2563eb',
+          castleColor: '#a855f7',
+          hasRainbow: true,
+          hasWaterfall: false,
+          hasSun: true
+        },
+        {
+          title: 'สวนดอกไม้ฝนตกปรอยๆ',
+          icon: '🌧️',
+          fx: 'rain',
+          skyTop: '#94a3b8',
+          skyBot: '#cbd5e1',
+          hillBack: '#6ee7b7',
+          hillFront: '#10b981',
+          cliff: '#059669',
+          cliffSoil: '#57534e',
+          waterTop: '#38bdf8',
+          waterBot: '#0369a1',
+          castleColor: '#38bdf8',
+          hasRainbow: false,
+          hasWaterfall: false,
+          hasSun: false
+        },
+        {
+          title: 'ผาน้ำตกคริสตัลใส',
+          icon: '🏞️',
+          fx: 'waterfall',
+          skyTop: '#67e8f9',
+          skyBot: '#e0f2fe',
+          hillBack: '#5eead4',
+          hillFront: '#2dd4bf',
+          cliff: '#0d9488',
+          cliffSoil: '#64748b',
+          waterTop: '#22d3ee',
+          waterBot: '#0891b2',
+          castleColor: '#f59e0b',
+          hasRainbow: false,
+          hasWaterfall: true,
+          hasSun: true
+        },
+        {
+          title: 'เนินเขาสายลมบางๆ',
+          icon: '🍃',
+          fx: 'breeze',
+          skyTop: '#bae6fd',
+          skyBot: '#fdf2f8',
+          hillBack: '#bef264',
+          hillFront: '#84cc16',
+          cliff: '#65a30d',
+          cliffSoil: '#854d0e',
+          waterTop: '#38bdf8',
+          waterBot: '#0284c7',
+          castleColor: '#ec4899',
+          hasRainbow: false,
+          hasWaterfall: false,
+          hasSun: true
+        },
+        {
+          title: 'อาณาจักรหิมะโปรยปราย',
+          icon: '❄️',
+          fx: 'snow',
+          skyTop: '#7dd3fc',
+          skyBot: '#e0f2fe',
+          hillBack: '#f1f5f9',
+          hillFront: '#e2e8f0',
+          cliff: '#f8fafc',
+          cliffSoil: '#94a3b8',
+          waterTop: '#7dd3fc',
+          waterBot: '#0284c7',
+          castleColor: '#38bdf8',
+          hasRainbow: false,
+          hasWaterfall: false,
+          hasSun: false
+        },
+        {
+          title: 'อ่าวทะเลแสงแดดและสายลม',
+          icon: '🏝️',
+          fx: 'sun_breeze',
+          skyTop: '#38bdf8',
+          skyBot: '#fef08a',
+          hillBack: '#fde68a',
+          hillFront: '#fcd34d',
+          cliff: '#fbbf24',
+          cliffSoil: '#b45309',
+          waterTop: '#2dd4bf',
+          waterBot: '#0d9488',
+          castleColor: '#fb7185',
+          hasRainbow: false,
+          hasWaterfall: false,
+          hasSun: true
+        },
+        {
+          title: 'น้ำตกสายรุ้งป่าเวทมนตร์',
+          icon: '🦄',
+          fx: 'waterfall_rainbow',
+          skyTop: '#c4b5fd',
+          skyBot: '#fbcfe8',
+          hillBack: '#86efac',
+          hillFront: '#4ade80',
+          cliff: '#16a34a',
+          cliffSoil: '#6b21a8',
+          waterTop: '#60a5fa',
+          waterBot: '#4f46e5',
+          castleColor: '#ec4899',
+          hasRainbow: true,
+          hasWaterfall: true,
+          hasSun: false
+        },
+        {
+          title: 'สวนซากุระสายลมอ่อน',
+          icon: '🌸',
+          fx: 'sakura_breeze',
+          skyTop: '#fbcfe8',
+          skyBot: '#fff1f2',
+          hillBack: '#f9a8d4',
+          hillFront: '#86efac',
+          cliff: '#4ade80',
+          cliffSoil: '#9d174d',
+          waterTop: '#7dd3fc',
+          waterBot: '#3b82f6',
+          castleColor: '#db2777',
+          hasRainbow: false,
+          hasWaterfall: false,
+          hasSun: true
+        },
+        {
+          title: 'ปราสาทหลวงสายรุ้งและน้ำตกคู่',
+          icon: '🏰',
+          fx: 'royal_finale',
+          skyTop: '#60a5fa',
+          skyBot: '#fef08a',
+          hillBack: '#a7f3d0',
+          hillFront: '#34d399',
+          cliff: '#10b981',
+          cliffSoil: '#78350f',
+          waterTop: '#38bdf8',
+          waterBot: '#1d4ed8',
+          castleColor: '#8b5cf6',
+          hasRainbow: true,
+          hasWaterfall: true,
+          hasSun: true
+        }
+      ];
+
+      function renderSceneBackgroundSVG(scene, stageIdx) {
+        const rainbowSVG = scene.hasRainbow ? `
+          <g opacity="0.82">
+            <path d="M 140 280 A 380 250 0 0 1 860 280" fill="none" stroke="#ef4444" stroke-width="11"/>
+            <path d="M 151 280 A 369 239 0 0 1 849 280" fill="none" stroke="#f97316" stroke-width="11"/>
+            <path d="M 162 280 A 358 228 0 0 1 838 280" fill="none" stroke="#facc15" stroke-width="11"/>
+            <path d="M 173 280 A 347 217 0 0 1 827 280" fill="none" stroke="#4ade80" stroke-width="11"/>
+            <path d="M 184 280 A 336 206 0 0 1 816 280" fill="none" stroke="#38bdf8" stroke-width="11"/>
+            <path d="M 195 280 A 325 195 0 0 1 805 280" fill="none" stroke="#a855f7" stroke-width="11"/>
+          </g>
+        ` : '';
+
+        const sunSVG = scene.hasSun ? `
+          <g>
+            <circle cx="840" cy="72" r="56" fill="#fef08a" opacity="0.35"/>
+            <circle cx="840" cy="72" r="38" fill="#fde047"/>
+            <circle cx="840" cy="72" r="29" fill="#facc15"/>
+          </g>
+        ` : '';
+
+        const waterfallSVG = scene.hasWaterfall ? `
+          <g>
+            <path d="M 435 128 Q 500 120 565 128 L 590 295 L 410 295 Z" fill="#cbd5e1"/>
+            <rect x="458" y="128" width="84" height="175" rx="18" fill="url(#wfGrad)"/>
+            <ellipse cx="500" cy="295" rx="66" ry="14" fill="#e0f2fe" opacity="0.85"/>
+            ${stageIdx === 9 ? `
+              <rect x="330" y="150" width="44" height="150" rx="12" fill="url(#wfGrad)" opacity="0.88"/>
+              <rect x="626" y="150" width="44" height="150" rx="12" fill="url(#wfGrad)" opacity="0.88"/>
+            ` : ''}
+          </g>
+        ` : '';
+
+        const snowTrees = scene.fx === 'snow' ? `
+          <g>
+            <polygon points="90,220 115,165 140,220" fill="#e2e8f0"/>
+            <polygon points="845,222 870,160 895,222" fill="#e2e8f0"/>
+          </g>
+        ` : `
+          <g>
+            <circle cx="72" cy="222" r="5" fill="#f472b6"/>
+            <circle cx="95" cy="228" r="5" fill="#facc15"/>
+            <circle cx="912" cy="224" r="5" fill="#f472b6"/>
+            <circle cx="935" cy="229" r="5" fill="#fde047"/>
+          </g>
+        `;
+
+        return `
+          <svg viewBox="0 0 1000 380" preserveAspectRatio="none" width="100%" height="100%" aria-hidden="true">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${scene.skyTop}"/>
+                <stop offset="100%" stop-color="${scene.skyBot}"/>
+              </linearGradient>
+              <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${scene.waterTop}"/>
+                <stop offset="100%" stop-color="${scene.waterBot}"/>
+              </linearGradient>
+              <linearGradient id="wfGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="50%" stop-color="#bae6fd"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Sky -->
+            <rect width="1000" height="380" fill="url(#skyGrad)"/>
+            ${sunSVG}
+            ${rainbowSVG}
+
+            <!-- Fluffy Clouds -->
+            <g fill="#ffffff" opacity="0.84">
+              <ellipse cx="190" cy="68" rx="48" ry="20"/>
+              <ellipse cx="220" cy="62" rx="35" ry="22"/>
+              <ellipse cx="640" cy="56" rx="52" ry="19"/>
+              <ellipse cx="672" cy="52" rx="34" ry="20"/>
+            </g>
+
+            <!-- Distant Hills -->
+            <path d="M0 245 Q220 125 490 220 T1000 215 L1000 380 L0 380 Z" fill="${scene.hillBack}"/>
+            <path d="M0 265 Q300 175 620 250 T1000 240 L1000 380 L0 380 Z" fill="${scene.hillFront}"/>
+
+            <!-- Distant Fairy Castle on Right Bank -->
+            <g transform="translate(875, 96)">
+              <rect x="18" y="48" width="64" height="74" rx="6" fill="#fff1f2" stroke="${scene.castleColor}" stroke-width="2.5"/>
+              <rect x="6" y="62" width="22" height="60" fill="#ffe4e6" stroke="${scene.castleColor}" stroke-width="2"/>
+              <rect x="72" y="62" width="22" height="60" fill="#ffe4e6" stroke="${scene.castleColor}" stroke-width="2"/>
+              <polygon points="18,48 50,8 82,48" fill="${scene.castleColor}"/>
+              <polygon points="3,62 17,34 31,62" fill="${scene.castleColor}"/>
+              <polygon points="69,62 83,34 97,62" fill="${scene.castleColor}"/>
+              <path d="M38 122 L38 92 A12 12 0 0 1 62 92 L62 122 Z" fill="#fbbf24"/>
+              <path d="M50 8 L50 -6 L66 0 L50 6" fill="#f43f5e" stroke="#be123c" stroke-width="1.5"/>
+            </g>
+
+            ${waterfallSVG}
+
+            <!-- River / Stream below the Bridge -->
+            <rect x="115" y="275" width="770" height="105" fill="url(#waterGrad)"/>
+            <path d="M160 310 Q220 302 280 310 M420 332 Q495 322 570 332 M680 308 Q740 300 800 308"
+                  fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Left Bank & Right Bank Cliffs -->
+            <path d="M0 225 L122 225 Q140 228 136 260 L125 380 L0 380 Z" fill="${scene.cliffSoil}"/>
+            <path d="M0 218 L124 218 Q138 222 132 242 L0 242 Z" fill="${scene.cliff}"/>
+
+            <path d="M1000 225 L878 225 Q860 228 864 260 L875 380 L1000 380 Z" fill="${scene.cliffSoil}"/>
+            <path d="M1000 218 L876 218 Q862 222 868 242 L1000 242 Z" fill="${scene.cliff}"/>
+
+            ${snowTrees}
+          </svg>
+        `;
+      }
+
+      /* =========================================================
+         3. DOMINO REPRESENTATIONS (ARABIC, SYMBOLS, CIRCLE SLICES)
+         ========================================================= */
+      const NUMERAL_COLORS = ['#db2777', '#7c3aed', '#2563eb', '#059669', '#d97706', '#e11d48'];
+      const SYMBOL_SHAPES = ['star', 'heart', 'flower', 'gem'];
+      const PIE_COLORS = ['#ec4899', '#8b5cf6', '#06b6d4', '#10b981', '#f59e0b', '#f43f5e'];
+
+      // Structured easy-to-count coordinates inside 60x60 viewBox for counts 1..8
+      const SYMBOL_COORDS = {
+        1: [[30, 30]],
+        2: [[19, 30], [41, 30]],
+        3: [[30, 18], [19, 40], [41, 40]],
+        4: [[19, 19], [41, 19], [19, 41], [41, 41]],
+        5: [[17, 17], [43, 17], [30, 30], [17, 43], [43, 43]],
+        6: [[15, 20], [30, 20], [45, 20], [15, 40], [30, 40], [45, 40]],
+        7: [[12, 19], [24, 19], [36, 19], [48, 19], [18, 41], [30, 41], [42, 41]],
+        8: [[12, 19], [24, 19], [36, 19], [48, 19], [12, 41], [24, 41], [36, 41], [48, 41]]
+      };
+
+      function drawMiniSymbol(shape, cx, cy, r, color) {
+        if (shape === 'heart') {
+          return `<path transform="translate(${cx},${cy}) scale(${r / 9})"
+            d="M0 6 C-8 0 -10 -6 -5 -8 C-2 -9 0 -6 0 -4 C0 -6 2 -9 5 -8 C10 -6 8 0 0 6 Z"
+            fill="${color}"/>`;
+        }
+        if (shape === 'star') {
+          const pts = [];
+          for (let i = 0; i < 10; i++) {
+            const rad = (i % 2 === 0 ? r : r * 0.46);
+            const ang = (Math.PI / 5) * i - Math.PI / 2;
+            pts.push(`${(cx + Math.cos(ang) * rad).toFixed(1)},${(cy + Math.sin(ang) * rad).toFixed(1)}`);
+          }
+          return `<polygon points="${pts.join(' ')}" fill="${color}"/>`;
+        }
+        if (shape === 'gem') {
+          return `<polygon points="${cx},${cy - r} ${cx + r * 0.88},${cy} ${cx},${cy + r} ${cx - r * 0.88},${cy}" fill="${color}"/>`;
+        }
+        // Cute 5-petal flower
+        let petals = '';
+        for (let i = 0; i < 5; i++) {
+          const a = ((Math.PI * 2) / 5) * i - Math.PI / 2;
+          const px = cx + Math.cos(a) * (r * 0.52);
+          const py = cy + Math.sin(a) * (r * 0.52);
+          petals += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(r * 0.44).toFixed(1)}" fill="${color}"/>`;
+        }
+        return `${petals}<circle cx="${cx}" cy="${cy}" r="${(r * 0.30).toFixed(1)}" fill="#fef08a"/>`;
+      }
+
+      function renderCircleFractionSVG(count, color) {
+        const totalSlices = 8;
+        const cx = 30;
+        const cy = 30;
+        const r = 23.5;
+        let slicesSVG = '';
+        for (let i = 0; i < totalSlices; i++) {
+          const a1 = ((Math.PI * 2) / totalSlices) * i - Math.PI / 2;
+          const a2 = ((Math.PI * 2) / totalSlices) * (i + 1) - Math.PI / 2;
+          const x1 = cx + r * Math.cos(a1);
+          const y1 = cy + r * Math.sin(a1);
+          const x2 = cx + r * Math.cos(a2);
+          const y2 = cy + r * Math.sin(a2);
+          const isFilled = i < count;
+          const fill = isFilled ? color : '#f1f5f9';
+          slicesSVG += `<path d="M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z"
+            fill="${fill}" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>`;
+        }
+        return `
+          <svg class="domino-face-svg" viewBox="0 0 60 60" aria-label="ส่วนของวงกลม ${count} ส่วน">
+            ${slicesSVG}
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#94a3b8" stroke-width="1.4"/>
+          </svg>
+        `;
+      }
+
+      function renderDominoFaceSVG(face) {
+        const { value, kind, color, shape } = face;
+        if (kind === 'numeral') {
+          return `
+            <svg class="domino-face-svg" viewBox="0 0 60 60" aria-label="เลข ${value}">
+              <rect x="6" y="6" width="48" height="48" rx="13" fill="${color}18"/>
+              <text x="30" y="42" text-anchor="middle" font-size="35" font-weight="800"
+                font-family="Prompt, Mali, sans-serif" fill="${color}">${value}</text>
+            </svg>
+          `;
+        }
+        if (kind === 'circle') {
+          return renderCircleFractionSVG(value, color);
+        }
+        // kind === 'symbol'
+        const coords = SYMBOL_COORDS[value] || SYMBOL_COORDS[1];
+        const radius = value === 1 ? 13 : value <= 4 ? 8.8 : value <= 6 ? 7.2 : 5.6;
+        const icons = coords.map(([x, y]) => drawMiniSymbol(shape, x, y, radius, color)).join('');
+        return `
+          <svg class="domino-face-svg" viewBox="0 0 60 60" aria-label="สัญลักษณ์ ${value} รูป">
+            ${icons}
+          </svg>
+        `;
+      }
+
+      function makeFace(value, preferredKind) {
+        const kinds = ['numeral', 'symbol', 'circle'];
+        const kind = preferredKind || kinds[Math.floor(Math.random() * kinds.length)];
+        const palette = kind === 'circle' ? PIE_COLORS : NUMERAL_COLORS;
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const shape = SYMBOL_SHAPES[Math.floor(Math.random() * SYMBOL_SHAPES.length)];
+        return { value, kind, color, shape };
+      }
+
+      function pickDifferentKind(prevKind) {
+        const others = ['numeral', 'symbol', 'circle'].filter(k => k !== prevKind);
+        return others[Math.floor(Math.random() * others.length)];
+      }
+
+      /* =========================================================
+         4. SOUND SYNTHESIS & THAI SPEECH (WEB AUDIO + SPEECH API)
+         ========================================================= */
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function ensureAudioCtx() {
+        if (!soundEnabled) return null;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type = 'sine', startTimeOffset = 0, gainPeak = 0.16) {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime + startTimeOffset;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (_) {}
+      }
+
+      function playCorrectSound(stepIndex) {
+        const baseScale = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00];
+        const root = baseScale[stepIndex % baseScale.length];
+        playTone(root, 0.18, 'triangle', 0, 0.18);
+        playTone(root * 1.25, 0.24, 'sine', 0.09, 0.16);
+        playTone(root * 1.5, 0.30, 'sine', 0.18, 0.14);
+      }
+
+      function playWrongSound() {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(250, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.28);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } catch (_) {}
+      }
+
+      function playStepNote(i) {
+        const notes = [523.25, 587.33, 659.25, 783.99, 880.0, 987.77, 1046.5];
+        playTone(notes[i % notes.length], 0.16, 'sine', 0, 0.13);
+      }
+
+      function playVictoryFanfare() {
+        const melody = [
+          [523.25, 0.00, 0.16],
+          [659.25, 0.14, 0.16],
+          [783.99, 0.28, 0.16],
+          [1046.50, 0.42, 0.42]
+        ];
+        melody.forEach(([f, t, d]) => playTone(f, d, 'triangle', t, 0.18));
+      }
+
+      function stopSpeech() {
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+      }
+
+      function speakThai(text) {
+        if (!soundEnabled) return;
+        try {
+          if (!('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'th-TH';
+          utter.rate = 0.96;
+          utter.pitch = 1.12;
+          const voices = window.speechSynthesis.getVoices();
+          const thVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('th'));
+          if (thVoice) utter.voice = thVoice;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+
+      /* =========================================================
+         5. CANVAS SCENIC WEATHER & PARTICLE ENGINE
+         ========================================================= */
+      const fxCanvas = document.getElementById('fx-canvas');
+      const fxCtx = fxCanvas.getContext('2d');
+      let currentFxMode = 'sunshine';
+      let fxParticles = [];
+      let fxRipples = [];
+      let fxTime = 0;
+
+      function resizeFxCanvas() {
+        const rect = fxCanvas.parentElement.getBoundingClientRect();
+        fxCanvas.width = Math.max(320, Math.floor(rect.width));
+        fxCanvas.height = Math.max(220, Math.floor(rect.height));
+        initFxParticles();
+      }
+
+      function initFxParticles() {
+        const w = fxCanvas.width;
+        const h = fxCanvas.height;
+        fxParticles = [];
+        fxRipples = [];
+
+        if (currentFxMode === 'rain') {
+          for (let i = 0; i < 65; i++) {
+            fxParticles.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              vy: 4.2 + Math.random() * 2.5,
+              vx: -1.0,
+              len: 10 + Math.random() * 8
+            });
+          }
+        } else if (currentFxMode === 'snow') {
+          for (let i = 0; i < 58; i++) {
+            fxParticles.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: 2.2 + Math.random() * 3.8,
+              vy: 0.8 + Math.random() * 1.3,
+              phase: Math.random() * Math.PI * 2
+            });
+          }
+        } else if (currentFxMode === 'breeze' || currentFxMode === 'sakura_breeze') {
+          for (let i = 0; i < 28; i++) {
+            fxParticles.push({
+              x: Math.random() * w,
+              y: Math.random() * (h * 0.85),
+              vx: 1.5 + Math.random() * 1.8,
+              vy: 0.35 + Math.random() * 0.6,
+              size: 5 + Math.random() * 5,
+              rot: Math.random() * Math.PI * 2,
+              color: currentFxMode === 'sakura_breeze'
+                ? (i % 2 === 0 ? '#f9a8d4' : '#fbcfe8')
+                : (i % 2 === 0 ? '#86efac' : '#f9a8d4')
+            });
+          }
+        } else {
+          // Sunshine / Rainbow / Waterfall / Ocean sparkles & mist
+          for (let i = 0; i < 36; i++) {
+            fxParticles.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: 1.8 + Math.random() * 3.2,
+              vy: -0.35 - Math.random() * 0.45,
+              phase: Math.random() * Math.PI * 2
+            });
+          }
+        }
+      }
+
+      function animateFx() {
+        fxTime += 0.02;
+        const w = fxCanvas.width;
+        const h = fxCanvas.height;
+        fxCtx.clearRect(0, 0, w, h);
+
+        // Warm rotating sunbeams for sunshine scenes
+        if (currentFxMode === 'sunshine' || currentFxMode === 'sun_breeze' || currentFxMode === 'royal_finale') {
+          const sx = w * 0.84;
+          const sy = h * 0.19;
+          fxCtx.save();
+          fxCtx.translate(sx, sy);
+          fxCtx.rotate(fxTime * 0.15);
+          for (let i = 0; i < 8; i++) {
+            fxCtx.rotate(Math.PI / 4);
+            const grad = fxCtx.createLinearGradient(0, 0, 0, w * 0.55);
+            grad.addColorStop(0, 'rgba(254, 240, 138, 0.24)');
+            grad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+            fxCtx.fillStyle = grad;
+            fxCtx.beginPath();
+            fxCtx.moveTo(-14, 0);
+            fxCtx.lineTo(14, 0);
+            fxCtx.lineTo(52, w * 0.55);
+            fxCtx.lineTo(-52, w * 0.55);
+            fxCtx.closePath();
+            fxCtx.fill();
+          }
+          fxCtx.restore();
+        }
+
+        // Animated Waterfall Spray & Foam
+        if (currentFxMode === 'waterfall' || currentFxMode === 'waterfall_rainbow' || currentFxMode === 'royal_finale') {
+          const cx = w * 0.5;
+          const topY = h * 0.34;
+          const botY = h * 0.78;
+          fxCtx.save();
+          fxCtx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+          fxCtx.lineWidth = 3;
+          for (let i = -3; i <= 3; i++) {
+            const lx = cx + i * (w * 0.011);
+            const dashOffset = (fxTime * 90 + i * 17) % (botY - topY);
+            fxCtx.beginPath();
+            fxCtx.moveTo(lx, topY + dashOffset * 0.7);
+            fxCtx.lineTo(lx, Math.min(botY, topY + dashOffset * 0.7 + 26));
+            fxCtx.stroke();
+          }
+          for (let m = 0; m < 5; m++) {
+            const mx = cx + Math.sin(fxTime * 2 + m * 1.4) * (w * 0.045);
+            const my = botY - ((fxTime * 22 + m * 8) % 24);
+            fxCtx.fillStyle = 'rgba(255, 255, 255, 0.58)';
+            fxCtx.beginPath();
+            fxCtx.arc(mx, my, 7 + (m % 3) * 3, 0, Math.PI * 2);
+            fxCtx.fill();
+          }
+          fxCtx.restore();
+        }
+
+        // Gentle Breeze Wind Ribbons
+        if (currentFxMode === 'breeze' || currentFxMode === 'sakura_breeze' || currentFxMode === 'sun_breeze') {
+          fxCtx.save();
+          fxCtx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+          fxCtx.lineWidth = 2.2;
+          for (let b = 0; b < 3; b++) {
+            const bx = ((fxTime * 110 + b * (w * 0.36)) % (w + 180)) - 90;
+            const by = h * (0.24 + b * 0.16);
+            fxCtx.beginPath();
+            fxCtx.moveTo(bx, by);
+            fxCtx.quadraticCurveTo(bx + 45, by - 14, bx + 90, by);
+            fxCtx.quadraticCurveTo(bx + 125, by + 12, bx + 155, by - 4);
+            fxCtx.stroke();
+          }
+          fxCtx.restore();
+        }
+
+        // Particles by mode
+        if (currentFxMode === 'rain') {
+          fxCtx.strokeStyle = 'rgba(224, 242, 254, 0.78)';
+          fxCtx.lineWidth = 1.8;
+          fxParticles.forEach(p => {
+            fxCtx.beginPath();
+            fxCtx.moveTo(p.x, p.y);
+            fxCtx.lineTo(p.x + p.vx * 2, p.y + p.len);
+            fxCtx.stroke();
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y > h * 0.82) {
+              if (Math.random() < 0.25 && fxRipples.length < 14) {
+                fxRipples.push({ x: p.x, y: h * (0.78 + Math.random() * 0.16), r: 2, alpha: 0.75 });
+              }
+              p.y = -12;
+              p.x = Math.random() * w;
+            }
+          });
+          fxRipples.forEach(rp => {
+            fxCtx.strokeStyle = `rgba(255, 255, 255, ${rp.alpha})`;
+            fxCtx.lineWidth = 1.4;
+            fxCtx.beginPath();
+            fxCtx.ellipse(rp.x, rp.y, rp.r * 2.1, rp.r * 0.65, 0, 0, Math.PI * 2);
+            fxCtx.stroke();
+            rp.r += 0.35;
+            rp.alpha -= 0.025;
+          });
+          fxRipples = fxRipples.filter(rp => rp.alpha > 0.02);
+        } else if (currentFxMode === 'snow') {
+          fxCtx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+          fxParticles.forEach(p => {
+            p.y += p.vy;
+            p.x += Math.sin(fxTime + p.phase) * 0.65;
+            if (p.y > h) {
+              p.y = -8;
+              p.x = Math.random() * w;
+            }
+            fxCtx.beginPath();
+            fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            fxCtx.fill();
+          });
+        } else if (currentFxMode === 'breeze' || currentFxMode === 'sakura_breeze') {
+          fxParticles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy + Math.sin(fxTime * 2 + p.rot) * 0.35;
+            p.rot += 0.04;
+            if (p.x > w + 15 || p.y > h + 15) {
+              p.x = -12;
+              p.y = Math.random() * (h * 0.75);
+            }
+            fxCtx.save();
+            fxCtx.translate(p.x, p.y);
+            fxCtx.rotate(p.rot);
+            fxCtx.fillStyle = p.color;
+            fxCtx.beginPath();
+            fxCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+            fxCtx.fill();
+            fxCtx.restore();
+          });
+        } else {
+          // Twinkling golden / rainbow light motes
+          fxParticles.forEach(p => {
+            p.y += p.vy;
+            if (p.y < -8) {
+              p.y = h + 6;
+              p.x = Math.random() * w;
+            }
+            const alpha = 0.35 + 0.45 * Math.abs(Math.sin(fxTime * 2 + p.phase));
+            fxCtx.fillStyle = `rgba(255, 251, 200, ${alpha.toFixed(2)})`;
+            fxCtx.beginPath();
+            fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            fxCtx.fill();
+          });
+        }
+
+        requestAnimationFrame(animateFx);
+      }
+
+      /* =========================================================
+         6. GAME STATE & PUZZLE GENERATOR (6 FROM 8, ZERO DEAD-END)
+         ========================================================= */
+      const TOTAL_STAGES = 10;
+      const BRIDGE_LEN = 6;
+      const TRAY_LEN = 8;
+
+      let stageIndex = 0; // 0..9
+      let princessOrder = [];
+      let startPostFace = null;
+      let endPostFace = null;
+      let bridgePlaced = []; // up to 6 domino objects
+      let trayDominoes = []; // 8 domino objects
+      let isCrossing = false;
+      let bubbleTimer = null;
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function generateStagePuzzle() {
+        // Shuffle numbers 1..8 so a0..a5 are the 6 distinct targets, a6 is end post, a7 is decoy-only
+        const nums = shuffleArray([1, 2, 3, 4, 5, 6, 7, 8]);
+        const kindsCycle = shuffleArray(['numeral', 'symbol', 'circle']);
+
+        startPostFace = makeFace(nums[0], kindsCycle[0]);
+
+        const solution = [];
+        let prevRightFace = startPostFace;
+
+        for (let i = 0; i < BRIDGE_LEN; i++) {
+          const leftVal = nums[i];
+          const rightVal = nums[i + 1];
+          // Guarantee cross-representation matching at every bridge junction!
+          const leftKind = pickDifferentKind(prevRightFace.kind);
+          const rightKind = ['numeral', 'symbol', 'circle'][(i + 1) % 3];
+          const leftFace = makeFace(leftVal, leftKind);
+          const rightFace = makeFace(rightVal, rightKind);
+          solution.push({
+            id: `dom-sol-${i}`,
+            left: leftFace,
+            right: rightFace,
+            placed: false
+          });
+          prevRightFace = rightFace;
+        }
+
+        endPostFace = makeFace(nums[6], pickDifferentKind(prevRightFace.kind));
+
+        // 2 Decoys whose values (nums[6], nums[7]) never match any active target nums[0..5]
+        const decoys = [
+          {
+            id: 'dom-decoy-0',
+            left: makeFace(nums[7], 'numeral'),
+            right: makeFace(nums[6], 'circle'),
+            placed: false
+          },
+          {
+            id: 'dom-decoy-1',
+            left: makeFace(nums[6], 'symbol'),
+            right: makeFace(nums[7], 'circle'),
+            placed: false
+          }
+        ];
+
+        trayDominoes = shuffleArray([...solution, ...decoys]);
+        bridgePlaced = [];
+      }
+
+      function getCurrentTargetFace() {
+        if (bridgePlaced.length === 0) return startPostFace;
+        return bridgePlaced[bridgePlaced.length - 1].right;
+      }
+
+      /* =========================================================
+         7. UI RENDERING & INTERACTION
+         ========================================================= */
+      const stageCounterText = document.getElementById('stage-counter-text');
+      const stageDotsEl = document.getElementById('stage-dots');
+      const sceneBgContainer = document.getElementById('scene-bg-container');
+      const sceneWeatherLabel = document.getElementById('scene-weather-label');
+      const princessLabel = document.getElementById('princess-label');
+      const princessActor = document.getElementById('princess-actor');
+      const princessSvgMount = document.getElementById('princess-svg-mount');
+      const princessBubble = document.getElementById('princess-bubble');
+      const bridgeLayer = document.getElementById('bridge-layer');
+      const dominoGrid = document.getElementById('domino-grid');
+      const targetPreviewBox = document.getElementById('target-preview-box');
+      const promptText = document.getElementById('prompt-text');
+
+      const startModal = document.getElementById('start-modal');
+      const winModal = document.getElementById('win-modal');
+      const finaleModal = document.getElementById('finale-modal');
+
+      function showPrincessBubble(message, duration = 2200) {
+        princessBubble.textContent = message;
+        princessBubble.classList.add('show');
+        if (bubbleTimer) clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(() => {
+          princessBubble.classList.remove('show');
+        }, duration);
+      }
+
+      function renderStageDots() {
+        stageCounterText.textContent = `ฉากที่ ${stageIndex + 1} / ${TOTAL_STAGES}`;
+        stageDotsEl.innerHTML = Array.from({ length: TOTAL_STAGES }, (_, idx) => {
+          const cls = idx < stageIndex ? 'done' : idx === stageIndex ? 'current' : '';
+          return `<span class="stage-dot ${cls}"></span>`;
+        }).join('');
+      }
+
+      function renderBridge() {
+        const complete = bridgePlaced.length === BRIDGE_LEN;
+        let html = '';
+
+        // Left Cliff Start Post
+        const leftActive = bridgePlaced.length === 0 ? 'active-target' : '';
+        html += `
+          <div class="cliff-post ${leftActive}">
+            <span class="cliff-post-label">จุดเริ่ม</span>
+            ${renderDominoFaceSVG(startPostFace)}
+          </div>
+        `;
+
+        // 6 Bridge Domino Slots
+        for (let i = 0; i < BRIDGE_LEN; i++) {
+          const placedDom = bridgePlaced[i];
+          if (placedDom) {
+            const isActiveRight = !complete && i === bridgePlaced.length - 1;
+            const completeCls = complete ? 'bridge-complete-glow' : '';
+            html += `
+              <div class="bridge-slot">
+                <div class="bridge-domino ${completeCls}">
+                  <div class="domino-half">${renderDominoFaceSVG(placedDom.left)}</div>
+                  <div class="domino-half ${isActiveRight ? 'active-target' : ''}">${renderDominoFaceSVG(placedDom.right)}</div>
+                </div>
+              </div>
+            `;
+          } else {
+            const isNext = i === bridgePlaced.length;
+            html += `
+              <div class="bridge-slot ${isNext ? 'next-slot' : ''}">
+                <span class="slot-number-hint">${i + 1}</span>
+              </div>
+            `;
+          }
+        }
+
+        // Right Cliff End Post
+        html += `
+          <div class="cliff-post ${complete ? 'bridge-complete-glow' : ''}">
+            <span class="cliff-post-label">ฝั่งปราสาท</span>
+            ${renderDominoFaceSVG(endPostFace)}
+          </div>
+        `;
+
+        bridgeLayer.innerHTML = html;
+
+        if (!complete) {
+          const targetFace = getCurrentTargetFace();
+          targetPreviewBox.style.display = 'flex';
+          targetPreviewBox.innerHTML = renderDominoFaceSVG(targetFace);
+          promptText.textContent = `เลือกโดมิโนตัวที่ ${bridgePlaced.length + 1}/6 ที่ด้านซ้ายมีจำนวนเท่ากับรูปนี้จ้ะ 👉`;
+        } else {
+          targetPreviewBox.style.display = 'none';
+          promptText.textContent = '✨ ต่อสะพานครบทั้ง 6 ตัวแล้ว! เจ้าหญิงกำลังเดินข้ามฝั่งจ้ะ! ✨';
+        }
+      }
+
+      function renderTray() {
+        dominoGrid.innerHTML = '';
+        trayDominoes.forEach((dom, idx) => {
+          const slot = document.createElement('div');
+          slot.className = 'tray-slot';
+
+          if (dom.placed) {
+            slot.innerHTML = `<span class="placed-check" aria-label="วางแล้ว">✨</span>`;
+          } else {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'domino-btn';
+            btn.setAttribute('aria-label', `โดมิโนตัวเลือกที่ ${idx + 1}`);
+            btn.innerHTML = `
+              <div class="domino-half">${renderDominoFaceSVG(dom.left)}</div>
+              <div class="domino-half">${renderDominoFaceSVG(dom.right)}</div>
+              <span class="domino-center-pin" aria-hidden="true"></span>
+            `;
+            btn.addEventListener('click', () => handleDominoPick(dom, btn));
+            slot.appendChild(btn);
+          }
+
+          dominoGrid.appendChild(slot);
+        });
+      }
+
+      function handleDominoPick(dom, btnEl) {
+        if (isCrossing || dom.placed) return;
+        const targetFace = getCurrentTargetFace();
+
+        if (dom.left.value === targetFace.value) {
+          // Correct match!
+          dom.placed = true;
+          const stepIdx = bridgePlaced.length;
+          bridgePlaced.push(dom);
+          playCorrectSound(stepIdx);
+
+          renderBridge();
+          renderTray();
+
+          if (bridgePlaced.length < BRIDGE_LEN) {
+            const praises = [
+              'เก่งมากจ้ะ!',
+              'ถูกต้องเลยจ้ะ!',
+              'เยี่ยมมากเลย!',
+              'จับคู่ตรงเป๊ะเลยจ้ะ!',
+              'สุดยอดไปเลยจ้ะ!'
+            ];
+            const msg = praises[stepIdx % praises.length];
+            showPrincessBubble(msg, 1600);
+            speakThai(msg);
+          } else {
+            runPrincessCrossingSequence();
+          }
+        } else {
+          // Wrong match -> Show ❌ symbol + gentle shake + voice/sound cue
+          playWrongSound();
+          speakThai('เอ๊ะ ตัวนี้ยังไม่ตรงจ้ะ ลองนับดูใหม่นะ');
+          showPrincessBubble('ลองนับดูใหม่นะจ๊ะ!', 1800);
+
+          btnEl.classList.remove('wrong-shake');
+          void btnEl.offsetWidth;
+          btnEl.classList.add('wrong-shake');
+
+          const existingBadge = btnEl.querySelector('.wrong-badge');
+          if (existingBadge) existingBadge.remove();
+
+          const badge = document.createElement('span');
+          badge.className = 'wrong-badge';
+          badge.textContent = '✕';
+          btnEl.appendChild(badge);
+
+          setTimeout(() => {
+            badge.remove();
+            btnEl.classList.remove('wrong-shake');
+          }, 900);
+        }
+      }
+
+      function fireCelebrationConfetti() {
+        if (typeof window.confetti === 'function') {
+          try {
+            window.confetti({
+              particleCount: 75,
+              spread: 70,
+              origin: { y: 0.6 }
+            });
+          } catch (_) {}
+        }
+      }
+
+      function runPrincessCrossingSequence() {
+        isCrossing = true;
+        const currentPrincess = PRINCESSES[princessOrder[stageIndex]];
+        showPrincessBubble('เย้! ข้ามสะพานได้แล้ว!', 3000);
+        speakThai(`เย้ สะพานเสร็จแล้ว ${currentPrincess.name} ข้ามฝั่งได้แล้วจ้ะ`);
+
+        princessActor.classList.remove('idle', 'celebrating');
+        princessActor.classList.add('walking');
+
+        // Step positions across the 6 dominoes to the right cliff
+        const waypoints = [17, 28, 39, 50, 61, 72, 83, 93.5];
+        waypoints.forEach((pct, i) => {
+          setTimeout(() => {
+            princessActor.style.left = `${pct}%`;
+            // Slightly adjust height when stepping onto the bridge vs right cliff
+            princessActor.style.bottom = i < waypoints.length - 1 ? '31.5%' : '33%';
+            playStepNote(i);
+          }, 260 + i * 330);
+        });
+
+        const totalWalkTime = 260 + waypoints.length * 330 + 250;
+        setTimeout(() => {
+          princessActor.classList.remove('walking');
+          princessActor.classList.add('celebrating');
+          playVictoryFanfare();
+          fireCelebrationConfetti();
+
+          setTimeout(() => {
+            if (stageIndex < TOTAL_STAGES - 1) {
+              document.getElementById('win-princess-mount').innerHTML = renderPrincessSVG(currentPrincess);
+              document.getElementById('win-title').textContent = `ผ่านฉากที่ ${stageIndex + 1} แล้วจ้ะ! 🎉`;
+              document.getElementById('win-desc').textContent =
+                `หนูช่วย${currentPrincess.name} เดินข้ามสะพานโดมิโนได้สำเร็จแล้ว ไปช่วยเจ้าหญิงองค์ต่อไปกันเลย!`;
+              winModal.classList.remove('hidden');
+              speakThai(`เก่งมากๆ เลยจ้ะ ผ่านฉากที่ ${stageIndex + 1} แล้ว ไปฉากต่อไปกันนะ`);
+            } else {
+              renderFinaleParade();
+              finaleModal.classList.remove('hidden');
+              fireCelebrationConfetti();
+              speakThai('ไชโย เก่งที่สุดเลยจ้ะ หนูช่วยเจ้าหญิงข้ามฝั่งครบทั้งสิบฉากแล้ว');
+            }
+          }, 650);
+        }, totalWalkTime);
+      }
+
+      function renderFinaleParade() {
+        const paradeEl = document.getElementById('finale-parade');
+        paradeEl.innerHTML = PRINCESSES.map(p =>
+          `<div class="finale-mini-princess">${renderPrincessSVG(p)}</div>`
+        ).join('');
+      }
+
+      function loadStage(idx, announceVoice = true) {
+        stageIndex = idx;
+        isCrossing = false;
+
+        const scene = SCENES[stageIndex];
+        const princess = PRINCESSES[princessOrder[stageIndex]];
+
+        // Update background & weather FX
+        sceneBgContainer.innerHTML = renderSceneBackgroundSVG(scene, stageIndex);
+        currentFxMode = scene.fx;
+        initFxParticles();
+
+        sceneWeatherLabel.textContent = `${scene.icon} ฉากที่ ${stageIndex + 1}: ${scene.title}`;
+        princessLabel.textContent = `👸 ${princess.name}`;
+
+        // Reset princess to left cliff
+        princessActor.style.transition = 'none';
+        princessActor.style.left = '6.2%';
+        princessActor.style.bottom = '33%';
+        princessActor.classList.remove('walking', 'celebrating');
+        princessActor.classList.add('idle');
+        princessSvgMount.innerHTML = renderPrincessSVG(princess);
+        void princessActor.offsetWidth;
+        princessActor.style.transition = 'left 0.34s linear, bottom 0.3s ease';
+
+        generateStagePuzzle();
+        renderStageDots();
+        renderBridge();
+        renderTray();
+
+        showPrincessBubble('ช่วยต่อสะพาน 6 ตัวนะจ๊ะ!', 2600);
+        if (announceVoice) {
+          speakThai(`ฉากที่ ${stageIndex + 1} ${scene.title} มาช่วย${princess.name} ต่อสะพานโดมิโนกันนะจ๊ะ`);
+        }
+      }
+
+      function startNewPlaythrough(announce = true) {
+        princessOrder = shuffleArray([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+        loadStage(0, announce);
+      }
+
+      /* =========================================================
+         8. INITIALIZATION & CONTROLS
+         ========================================================= */
+      document.getElementById('demo-face-1').innerHTML = renderDominoFaceSVG({
+        value: 3, kind: 'numeral', color: '#db2777', shape: 'star'
+      });
+      document.getElementById('demo-face-2').innerHTML = renderDominoFaceSVG({
+        value: 3, kind: 'symbol', color: '#f59e0b', shape: 'star'
+      });
+      document.getElementById('demo-face-3').innerHTML = renderDominoFaceSVG({
+        value: 3, kind: 'circle', color: '#8b5cf6', shape: 'star'
+      });
+
+      document.getElementById('start-game-btn').addEventListener('click', () => {
+        ensureAudioCtx();
+        playCorrectSound(0);
+        startModal.classList.add('hidden');
+        const scene = SCENES[stageIndex];
+        const princess = PRINCESSES[princessOrder[stageIndex]];
+        speakThai(`ฉากที่ 1 ${scene.title} มาช่วย${princess.name} ต่อสะพานโดมิโนกันนะจ๊ะ`);
+      });
+
+      document.getElementById('next-stage-btn').addEventListener('click', () => {
+        ensureAudioCtx();
+        playStepNote(2);
+        winModal.classList.add('hidden');
+        loadStage(stageIndex + 1, true);
+      });
+
+      document.getElementById('replay-game-btn').addEventListener('click', () => {
+        ensureAudioCtx();
+        playCorrectSound(2);
+        finaleModal.classList.add('hidden');
+        startNewPlaythrough(true);
+      });
+
+      const soundToggleBtn = document.getElementById('sound-toggle-btn');
+      const soundIcon = document.getElementById('sound-icon');
+      const soundLabel = document.getElementById('sound-label');
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
+        soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+        soundLabel.textContent = soundEnabled ? 'เสียง: เปิด' : 'เสียง: ปิด';
+        if (!soundEnabled) {
+          stopSpeech();
+        } else {
+          ensureAudioCtx();
+          playStepNote(0);
+        }
+      });
+
+      document.querySelectorAll('a[href="index.html"]').forEach(link => {
+        link.addEventListener('click', stopSpeech);
+      });
+      window.addEventListener('pagehide', stopSpeech);
+
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        } catch (_) {}
+      }
+
+      window.addEventListener('resize', resizeFxCanvas);
+      startNewPlaythrough(false);
+      resizeFxCanvas();
+      requestAnimationFrame(animateFx);
+    })();
+  </script>
+</body>
+</html>

@@ -361,7 +361,7 @@ footer {
         เปิดเสียงอ่านชื่อเกม
       </label>
       <a class="btn btn-lang" id="langSwitchBtn" href="index_en.html" aria-label="Switch to English games">
-        🇬🇧 English (9 Games)
+        🇬🇧 English (10 Games)
       </a>
     </div>
     <p class="sound-note" id="soundNote" role="status" aria-live="polite"></p>
@@ -370,7 +370,7 @@ footer {
   <main class="grid" id="gameGrid" aria-label="รายการเกมภาษาไทยทั้งหมด"></main>
 
   <footer>
-    <strong>โครงการเกมเจ้าหญิงพัฒนาทักษะเด็กอนุบาล (Single-File HTML Games) — เวอร์ชันแอปพลิเคชัน v1.6.0</strong><br>
+    <strong>โครงการเกมเจ้าหญิงพัฒนาทักษะเด็กอนุบาล (Single-File HTML Games) — เวอร์ชันแอปพลิเคชัน v1.7.0</strong><br>
     แต่ละเกมอยู่ในไฟล์ HTML เพียงไฟล์เดียว • วาดภาพประกอบทั้งหมดด้วยโค้ด SVG • ใช้เสียงพูด Web Speech API และเสียงดนตรีสังเคราะห์ Web Audio API โดยไม่พึ่งพาไฟล์ภายนอก
   </footer>
 </div>
@@ -382,10 +382,188 @@ const $ = id => document.getElementById(id);
 
 const GAMES = [
   {
+    id: "domino_2d",
+    href: "domino_2d.html",
+    lang: "th",
+    isNew: true,
+    title: "ช่วยเจ้าหญิงข้ามฝั่ง — สะพานโดมิโน 2D",
+    skill: "การจับคู่จำนวนและโดมิโน 1–8 (2D Domino Matching)",
+    description: "ช่วยเจ้าหญิงดิสนีย์ทั้ง 10 พระองค์ต่อสะพานโดมิโน 2D ครบ 6 ชิ้นจาก 8 ชิ้น จับคู่ตัวเลข สัญลักษณ์ และส่วนของวงกลม ผจญภัย 10 ฉากพร้อมฝน หิมะ สายรุ้ง และน้ำตก",
+    speech: "เกมช่วยเจ้าหญิงข้ามฝั่ง สะพานโดมิโนสองมิติ มาช่วยเจ้าหญิงทั้งสิบพระองค์จับคู่ตัวเลข สัญลักษณ์ และส่วนของวงกลมต่อสะพานข้ามฝั่งกันนะจ๊ะ",
+    bg: "linear-gradient(150deg, #fce7f3, #f3e8ff 52%, #dff6ff)",
+    svg: `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="dom2dSky" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#bae6fd"/>
+          <stop offset="100%" stop-color="#fef9c3"/>
+        </linearGradient>
+        <linearGradient id="dom2dWater" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#0284c7"/>
+        </linearGradient>
+      </defs>
+      <!-- 2D Storybook Sky & Hills -->
+      <rect width="220" height="140" fill="url(#dom2dSky)"/>
+      <circle cx="44" cy="28" r="14" fill="#fde047" opacity=".45"/>
+      <circle cx="44" cy="28" r="9.5" fill="#facc15"/>
+      <path d="M0 90 Q60 66 120 88 T220 82 L220 140 L0 140 Z" fill="#86efac"/>
+      <!-- Fairy Castle on Right Bank -->
+      <g transform="translate(174 28)">
+        <rect x="6" y="24" width="28" height="34" rx="2" fill="#fff1f2" stroke="#ec4899" stroke-width="1.6"/>
+        <polygon points="4,24 20,6 36,24" fill="#ec4899"/>
+        <path d="M15 58 V46 A5 5 0 0 1 25 46 V58 Z" fill="#fbbf24"/>
+      </g>
+      <!-- River -->
+      <rect x="36" y="96" width="148" height="44" fill="url(#dom2dWater)"/>
+      <path d="M56 122 Q86 117 116 122 M128 128 Q152 123 176 128" fill="none" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <!-- Left & Right Cliffs -->
+      <path d="M0 84 L40 84 L38 140 L0 140 Z" fill="#16a34a"/>
+      <path d="M180 84 L220 84 L220 140 L182 140 Z" fill="#16a34a"/>
+      <!-- Cute 2D Princess on Left Cliff -->
+      <g transform="translate(22 76)">
+        <polygon points="-9,10 9,10 6,-4 -6,-4" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/>
+        <circle cx="0" cy="-12" r="8" fill="#ffe4d6"/>
+        <path d="M-8,-13 Q0,-22 8,-13" fill="#fde047"/>
+        <polygon points="-5,-20 -2,-25 0,-21 2,-25 5,-20" fill="#fbbf24" stroke="#b45309" stroke-width=".9"/>
+        <circle cx="-2.5" cy="-12" r="1.2" fill="#291538"/>
+        <circle cx="2.5" cy="-12" r="1.2" fill="#291538"/>
+      </g>
+      <!-- Flat 2D Domino Bridge: Tile 1 (Number 4 + 4 Hearts) -->
+      <g>
+        <rect x="40" y="76" width="66" height="30" rx="7" fill="#ffffff" stroke="#eab308" stroke-width="2.4"/>
+        <line x1="73" y1="80" x2="73" y2="102" stroke="#f3e8ff" stroke-width="2"/>
+        <text x="56.5" y="98" text-anchor="middle" font-size="20" font-weight="800" fill="#7c3aed">4</text>
+        <g fill="#ec4899">
+          <circle cx="84" cy="85" r="3"/><circle cx="96" cy="85" r="3"/>
+          <circle cx="84" cy="96" r="3"/><circle cx="96" cy="96" r="3"/>
+        </g>
+      </g>
+      <!-- Flat 2D Domino Bridge: Tile 2 (4/8 Circle Slices + Number 2) -->
+      <g>
+        <rect x="112" y="76" width="66" height="30" rx="7" fill="#ffffff" stroke="#10b981" stroke-width="2.4"/>
+        <line x1="145" y1="80" x2="145" y2="102" stroke="#f3e8ff" stroke-width="2"/>
+        <g transform="translate(128.5 91)">
+          <circle cx="0" cy="0" r="10.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+          <path d="M0 0 L0 -10.5 A10.5 10.5 0 0 1 0 10.5 Z" fill="#ec4899" stroke="#fff" stroke-width="1.2"/>
+        </g>
+        <text x="161.5" y="98" text-anchor="middle" font-size="20" font-weight="800" fill="#db2777">2</text>
+      </g>
+      <!-- 2D Badge -->
+      <rect x="172" y="12" width="36" height="22" rx="8" fill="#ec4899" stroke="#fff" stroke-width="2"/>
+      <text x="190" y="27" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">2D</text>
+    </svg>`
+  },
+  {
+    id: "domino_bridge",
+    href: "domino_bridge.html",
+    lang: "th",
+    isNew: true,
+    title: "สะพานโดมิโนช่วยเจ้าหญิง 3D",
+    skill: "การจับคู่จำนวนและโดมิโน 1–10 (Number Matching & Domino)",
+    description: "ช่วยเจ้าหญิงดิสนีย์ทั้ง 10 พระองค์ต่อสะพานโดมิโน 6 ชิ้นจาก 8 ชิ้น ด้วยตัวเลข สัญลักษณ์ และส่วนของวงกลม ผจญภัยครบ 10 ฉาก 3D พร้อมเอฟเฟกต์ฝน หิมะ น้ำตก และสายรุ้ง",
+    speech: "เกมสะพานโดมิโนช่วยเจ้าหญิงสามมิติ มาช่วยเจ้าหญิงเลือกโดมิโนที่มีจำนวนตรงกันต่อเป็นสะพานข้ามฝั่งให้ครบสิบฉากกันนะจ๊ะ",
+    bg: "linear-gradient(150deg, #dff4ff, #ffe4f3 55%, #fff5d6)",
+    svg: `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="dominoWater" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#7dd3fc"/>
+          <stop offset="55%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#0284c7"/>
+        </linearGradient>
+        <linearGradient id="dominoTop" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#fdf2f8"/>
+        </linearGradient>
+        <linearGradient id="dominoGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fff099"/>
+          <stop offset="50%" stop-color="#ffd43b"/>
+          <stop offset="100%" stop-color="#f08c00"/>
+        </linearGradient>
+      </defs>
+      <!-- Rainbow arc -->
+      <g fill="none" stroke-linecap="round" opacity=".88">
+        <path d="M22 92 A88 74 0 0 1 198 92" stroke="#ff6b8b" stroke-width="5"/>
+        <path d="M27 92 A83 69 0 0 1 193 92" stroke="#ffa94d" stroke-width="5"/>
+        <path d="M32 92 A78 64 0 0 1 188 92" stroke="#ffd43b" stroke-width="5"/>
+        <path d="M37 92 A73 59 0 0 1 183 92" stroke="#69db7c" stroke-width="5"/>
+        <path d="M42 92 A68 54 0 0 1 178 92" stroke="#74c0fc" stroke-width="5"/>
+        <path d="M47 92 A63 49 0 0 1 173 92" stroke="#b197fc" stroke-width="5"/>
+      </g>
+      <!-- Sparkling river -->
+      <path d="M0 92 Q55 86 110 92 T220 92 L220 140 L0 140 Z" fill="url(#dominoWater)"/>
+      <path d="M18 118 Q44 113 70 118 M142 122 Q170 117 198 122 M84 129 Q112 125 138 129" fill="none" stroke="#e0f2fe" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+      <!-- Riverbanks -->
+      <path d="M0 80 Q24 78 38 96 L0 104 Z" fill="#8ce99a" stroke="#40c057" stroke-width="2"/>
+      <path d="M220 80 Q196 78 182 96 L220 104 Z" fill="#8ce99a" stroke="#40c057" stroke-width="2"/>
+      <!-- Water sparkles -->
+      <g fill="#ffffff" opacity=".92">
+        <polygon points="36,120 38,124 42,125 38,126 36,130 34,126 30,125 34,124"/>
+        <polygon points="184,114 186,118 190,119 186,120 184,124 182,120 178,119 182,118"/>
+        <circle cx="110" cy="122" r="2.2"/>
+        <circle cx="62" cy="128" r="1.8"/>
+      </g>
+      <!-- 3D Domino Bridge: Tile 1 (Arabic number + Stars) -->
+      <g>
+        <!-- Bridge water shadow -->
+        <ellipse cx="63" cy="115" rx="34" ry="4" fill="#0369a1" opacity=".28"/>
+        <!-- 3D Slab Thickness -->
+        <rect x="26" y="77" width="74" height="34" rx="6" fill="#a855f7" stroke="#6b21a8" stroke-width="2"/>
+        <!-- Top Face -->
+        <rect x="26" y="70" width="74" height="34" rx="6" fill="url(#dominoTop)" stroke="#7e22ce" stroke-width="2.2"/>
+        <!-- Center Divider -->
+        <line x1="63" y1="74" x2="63" y2="100" stroke="#a855f7" stroke-width="2" stroke-linecap="round"/>
+        <!-- Arabic Number 3 -->
+        <text x="44.5" y="95" text-anchor="middle" font-size="22" font-weight="800" fill="#7c3aed">3</text>
+        <!-- 3 Stars -->
+        <g fill="#f59f00" stroke="#d97706" stroke-width=".8">
+          <polygon points="81,76 82.7,79.6 86.7,80.1 83.7,82.8 84.5,86.7 81,84.8 77.5,86.7 78.3,82.8 75.3,80.1 79.3,79.6"/>
+          <polygon points="73.5,88 75,91.1 78.4,91.5 75.9,93.8 76.5,97.2 73.5,95.6 70.5,97.2 71.1,93.8 68.6,91.5 72,91.1"/>
+          <polygon points="88.5,88 90,91.1 93.4,91.5 90.9,93.8 91.5,97.2 88.5,95.6 85.5,97.2 86.1,93.8 83.6,91.5 87,91.1"/>
+        </g>
+      </g>
+      <!-- 3D Domino Bridge: Tile 2 (Circle Slices + Arabic number) -->
+      <g>
+        <!-- Bridge water shadow -->
+        <ellipse cx="151" cy="115" rx="34" ry="4" fill="#0369a1" opacity=".28"/>
+        <!-- 3D Slab Thickness -->
+        <rect x="114" y="77" width="74" height="34" rx="6" fill="#ec4899" stroke="#9d174d" stroke-width="2"/>
+        <!-- Top Face -->
+        <rect x="114" y="70" width="74" height="34" rx="6" fill="url(#dominoTop)" stroke="#be185d" stroke-width="2.2"/>
+        <!-- Center Divider -->
+        <line x1="151" y1="74" x2="151" y2="100" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/>
+        <!-- Circle Slices (3/4 pie slices) -->
+        <g transform="translate(132.5 87)">
+          <circle cx="0" cy="0" r="11.5" fill="#fce7f3" stroke="#db2777" stroke-width="1.6"/>
+          <path d="M0 0 L0 -11.5 A11.5 11.5 0 0 1 11.5 0 Z" fill="#ff6b8b" stroke="#be185d" stroke-width="1.1"/>
+          <path d="M0 0 L11.5 0 A11.5 11.5 0 0 1 0 11.5 Z" fill="#ffd43b" stroke="#be185d" stroke-width="1.1"/>
+          <path d="M0 0 L0 11.5 A11.5 11.5 0 0 1 -11.5 0 Z" fill="#69db7c" stroke="#be185d" stroke-width="1.1"/>
+        </g>
+        <!-- Arabic Number 3 -->
+        <text x="169.5" y="95" text-anchor="middle" font-size="22" font-weight="800" fill="#db2777">3</text>
+      </g>
+      <!-- Golden Princess Tiara -->
+      <g transform="translate(110 42)">
+        <path d="M-24 12 L-19 -6 L-8 3 L0 -13 L8 3 L19 -6 L24 12 Z" fill="url(#dominoGold)" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="-24" y="11" width="48" height="5" rx="2.5" fill="#f59f00" stroke="#b45309" stroke-width="1.8"/>
+        <circle cx="0" cy="1" r="3.4" fill="#ec4899" stroke="#fff" stroke-width="1"/>
+        <circle cx="-13" cy="5" r="2.3" fill="#38bdf8" stroke="#fff" stroke-width=".8"/>
+        <circle cx="13" cy="5" r="2.3" fill="#38bdf8" stroke="#fff" stroke-width=".8"/>
+        <circle cx="0" cy="-14" r="2.5" fill="#fff3bf" stroke="#d97706" stroke-width="1"/>
+      </g>
+      <!-- Top Sparkles -->
+      <g fill="#f59f00">
+        <polygon points="36,24 38,29 43,30 38,31 36,36 34,31 29,30 34,29"/>
+        <polygon points="184,24 186,29 191,30 186,31 184,36 182,31 177,30 182,29"/>
+        <circle cx="64" cy="20" r="2.5"/>
+        <circle cx="156" cy="20" r="2.5"/>
+      </g>
+    </svg>`
+  },
+  {
     id: "icecream_shop",
     href: "icecream_shop.html",
     lang: "th",
-    isNew: true,
+    isNew: false,
     title: "ร้านไอศกรีมเจ้าหญิงดิสนีย์",
     skill: "ทำขนมตามสูตรและการนับเหรียญ (Shop & Recipe)",
     description: "เปิดร้านไอศกรีมและขนมหวานต้อนรับเจ้าหญิงดิสนีย์ เลือกส่วนผสมตามสูตรให้ถูกต้อง สะสมเหรียญปลดล็อกเมนูใหม่ครบ 20 เมนู พร้อมโหมดปกติและโหมด Challenge",
@@ -430,7 +608,7 @@ const GAMES = [
     id: "shoes_shop",
     href: "shoes_shop.html",
     lang: "th",
-    isNew: true,
+    isNew: false,
     title: "ร้านรองเท้า DIY เจ้าหญิง",
     skill: "ออกแบบสร้างสรรค์และจับคู่สูตร (DIY Design)",
     description: "ออกแบบและประกอบรองเท้าแสนสวยตามใจเจ้าหญิงลูกค้า เลือกรูปทรง สีสัน และของตกแต่งแสนน่ารัก ขายรับเหรียญและปลดล็อกสูตรรองเท้าใหม่ๆ",
@@ -471,7 +649,7 @@ const GAMES = [
     id: "mushroom_power",
     href: "mushroom_power.html",
     lang: "th",
-    isNew: true,
+    isNew: false,
     title: "เจ้าหญิงผจญภัย 5 อาณาจักร (พลังเห็ดวิเศษ)",
     skill: "ผจญภัย 2D และการควบคุมทิศทาง (2D Adventure)",
     description: "ผจญภัยตะลุยด่าน 2D ข้าม 5 อาณาจักรมหัศจรรย์ กระโดดโขกบล็อกเก็บเหรียญ สมบัติลับ และพลังเห็ดวิเศษ 8 ชนิดทั้งพลังแข็งแกร่ง วิ่งไว บินได้ และยิงลูกไฟ",

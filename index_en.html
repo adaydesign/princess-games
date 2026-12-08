@@ -361,7 +361,7 @@ footer {
         Read game names aloud
       </label>
       <a class="btn btn-lang" id="langSwitchBtn" href="index.html" aria-label="เปลี่ยนไปหน้าเกมภาษาไทย">
-        🇹🇭 ภาษาไทย (13 เกม)
+        🇹🇭 ภาษาไทย (15 เกม)
       </a>
     </div>
     <p class="sound-note" id="soundNote" role="status" aria-live="polite"></p>
@@ -370,7 +370,7 @@ footer {
   <main class="grid" id="gameGrid" aria-label="All English Princess Games"></main>
 
   <footer>
-    <strong>Princess Learning Kingdom (Single-File HTML Games) — Application Version v1.6.0</strong><br>
+    <strong>Princess Learning Kingdom (Single-File HTML Games) — Application Version v1.7.0</strong><br>
     Each game lives in a single HTML file • All artwork drawn with inline SVG • Uses Web Speech API and synthesized Web Audio API with zero external assets
   </footer>
 </div>
@@ -382,10 +382,76 @@ const $ = id => document.getElementById(id);
 
 const GAMES = [
   {
+    id: "domino_2d_en",
+    href: "domino_2d_en.html",
+    lang: "en",
+    isNew: true,
+    title: "Princess Domino Bridge 2D",
+    skill: "Number Matching & Dominoes (1–8)",
+    description: "Help 10 fairytale princesses build a 6-tile domino bridge from 8 choices by matching numerals, cute symbols, and circle slices across 10 scenic weather stages.",
+    speech: "Princess Domino Bridge 2D. Help ten fairytale princesses match numbers, symbols, and circle slices to build a bridge in English!",
+    bg: "linear-gradient(150deg, #e0f2ff, #fce7f3 55%, #fff5d6)",
+    svg: `<svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="dom2dSkyEn" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#bae6fd"/>
+          <stop offset="100%" stop-color="#fef9c3"/>
+        </linearGradient>
+        <linearGradient id="dom2dWaterEn" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#0284c7"/>
+        </linearGradient>
+      </defs>
+      <rect width="220" height="140" fill="url(#dom2dSkyEn)"/>
+      <circle cx="110" cy="26" r="13" fill="#fde047" opacity=".45"/>
+      <circle cx="110" cy="26" r="9" fill="#facc15"/>
+      <path d="M0 90 Q60 66 120 88 T220 82 L220 140 L0 140 Z" fill="#86efac"/>
+      <g transform="translate(174 28)">
+        <rect x="6" y="24" width="28" height="34" rx="2" fill="#fff1f2" stroke="#2d6cdf" stroke-width="1.6"/>
+        <polygon points="4,24 20,6 36,24" fill="#ec4899"/>
+        <path d="M15 58 V46 A5 5 0 0 1 25 46 V58 Z" fill="#fbbf24"/>
+      </g>
+      <rect x="36" y="96" width="148" height="44" fill="url(#dom2dWaterEn)"/>
+      <path d="M56 122 Q86 117 116 122 M128 128 Q152 123 176 128" fill="none" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      <path d="M0 84 L40 84 L38 140 L0 140 Z" fill="#16a34a"/>
+      <path d="M180 84 L220 84 L220 140 L182 140 Z" fill="#16a34a"/>
+      <g transform="translate(22 76)">
+        <polygon points="-9,10 9,10 6,-4 -6,-4" fill="#38bdf8" stroke="#fff" stroke-width="1.2"/>
+        <circle cx="0" cy="-12" r="8" fill="#ffe4d6"/>
+        <path d="M-8,-13 Q0,-22 8,-13" fill="#fde047"/>
+        <polygon points="-5,-20 -2,-25 0,-21 2,-25 5,-20" fill="#fbbf24" stroke="#b45309" stroke-width=".9"/>
+        <circle cx="-2.5" cy="-12" r="1.2" fill="#291538"/>
+        <circle cx="2.5" cy="-12" r="1.2" fill="#291538"/>
+      </g>
+      <g>
+        <rect x="40" y="76" width="66" height="30" rx="7" fill="#ffffff" stroke="#eab308" stroke-width="2.4"/>
+        <line x1="73" y1="80" x2="73" y2="102" stroke="#f3e8ff" stroke-width="2"/>
+        <text x="56.5" y="98" text-anchor="middle" font-size="20" font-weight="800" fill="#7c3aed">4</text>
+        <g fill="#ec4899">
+          <circle cx="84" cy="85" r="3"/><circle cx="96" cy="85" r="3"/>
+          <circle cx="84" cy="96" r="3"/><circle cx="96" cy="96" r="3"/>
+        </g>
+      </g>
+      <g>
+        <rect x="112" y="76" width="66" height="30" rx="7" fill="#ffffff" stroke="#10b981" stroke-width="2.4"/>
+        <line x1="145" y1="80" x2="145" y2="102" stroke="#f3e8ff" stroke-width="2"/>
+        <g transform="translate(128.5 91)">
+          <circle cx="0" cy="0" r="10.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+          <path d="M0 0 L0 -10.5 A10.5 10.5 0 0 1 0 10.5 Z" fill="#ec4899" stroke="#fff" stroke-width="1.2"/>
+        </g>
+        <text x="161.5" y="98" text-anchor="middle" font-size="20" font-weight="800" fill="#db2777">2</text>
+      </g>
+      <rect x="14" y="12" width="34" height="22" rx="8" fill="#e8f1ff" stroke="#2d6cdf" stroke-width="2.2"/>
+      <text x="31" y="27" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4fa8">EN</text>
+      <rect x="172" y="12" width="36" height="22" rx="8" fill="#ec4899" stroke="#fff" stroke-width="2"/>
+      <text x="190" y="27" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">2D</text>
+    </svg>`
+  },
+  {
     id: "maze2_en",
     href: "maze2_en.html",
     lang: "en",
-    isNew: true,
+    isNew: false,
     title: "Princess Maze 2 — 6 Royal Realms & Puzzles",
     skill: "Maze & Odd One Out",
     description: "Explore 6 magical fairytale mazes, dodge playful monsters and traps, collect 3 magic symbols, and solve odd-one-out puzzles to unlock the royal exit.",
